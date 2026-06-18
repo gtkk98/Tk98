@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+/* We will add custom base styles here later */
+body {
+  background-color: #0f172a; /* Temporary dark mode background */
+  color: #f8fafc;
+}
