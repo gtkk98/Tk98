@@ -13,3 +13,13 @@
     @apply bg-slate-900 text-slate-50;
   }
 }
+
+.skills-section {
+  background: radial-gradient(ellipse at top, rgb(15 40 55) 0%, rgb(8 15 30) 45%, rgb(6 10 20) 100%);
+  border-radius: 1.5rem;
+}
+
+.skills-hex-bg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 0 L56 16 L56 48 L28 64 L0 48 L0 16 Z' fill='none' stroke='%2322d3ee' stroke-width='0.5' opacity='0.15'/%3E%3C/svg%3E");
+  background-size: 56px 100px;
+}
