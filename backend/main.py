@@ -2,8 +2,9 @@ import os
 import resend
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
-from app.services.ai_service import get_ai_response # Assuming you still have this!
+from pydantic import BaseModel # Assuming you still have this!
+from fastapi.responses import StreamingResponse
+from app.services.ai_service import get_ai_response_stream
 
 # Initialize resend with your API key
 resend.api_key = os.getenv("RESEND_API_KEY")
@@ -34,9 +35,11 @@ class ContactRequest(BaseModel):
 
 @app.post("/api/chat")
 async def chat(request: ChatRequest):
-    response = await get_ai_response(request.message)
-    return {"reply": response['choices'][0]['message']['content']}
-
+    # We pass the generator directly into the StreamingResponse
+    return StreamingResponse(
+        get_ai_response_stream(request.message), 
+        media_type="text/plain"
+    )
 @app.post("/api/contact")
 async def contact_form(request: ContactRequest):
     try:

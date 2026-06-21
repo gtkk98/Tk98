@@ -31,15 +31,14 @@ export default function ChatBot() {
     e.preventDefault();
     if (!input.trim()) return;
 
-    // Add user message to UI instantly
     const userMsg = input.trim();
+    // Add user message to UI instantly
     setMessages(prev => [...prev, { role: "user", content: userMsg }]);
     setInput("");
     setIsLoading(true);
 
     try {
-      // Send to our FastAPI backend
-      // Note: In production, change this URL to your deployed Google Cloud Run URL
+      // Send request to our streaming FastAPI endpoint
       const response = await fetch("http://localhost:8002/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -47,14 +46,46 @@ export default function ChatBot() {
       });
 
       if (!response.ok) throw new Error("Network response was not ok");
-      
-      const data = await response.json();
-      setMessages(prev => [...prev, { role: "ai", content: data.reply }]);
+      if (!response.body) throw new Error("ReadableStream not supported by response");
+
+      // Hide the bouncing loading dots as soon as the connection starts streaming
+      setIsLoading(false);
+
+      // Set up the stream reader and text decoder
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder("utf-8");
+
+      // Inject an empty AI message block that we will append text to in real-time
+      setMessages(prev => [...prev, { role: "ai", content: "" }]);
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break; // Stream completed
+
+        // Turn raw bytes into a readable string chunk
+        const chunkText = decoder.decode(value, { stream: true });
+
+        // Update the content of the very last message (the AI placeholder we just added)
+        setMessages(prev => {
+          const updatedMessages = [...prev];
+          const lastIdx = updatedMessages.length - 1;
+          if (lastIdx >= 0 && updatedMessages[lastIdx].role === "ai") {
+            updatedMessages[lastIdx] = {
+              ...updatedMessages[lastIdx],
+              content: updatedMessages[lastIdx].content + chunkText
+            };
+          }
+          return updatedMessages;
+        });
+      }
     } catch (error) {
       console.error("Chat API Error:", error);
-      setMessages(prev => [...prev, { role: "ai", content: "Sorry, my servers are currently taking a nap. Please try again later!" }]);
-    } finally {
+      // Ensure loading state switches off if it fails before streaming begins
       setIsLoading(false);
+      setMessages(prev => [
+        ...prev, 
+        { role: "ai", content: "Sorry, my servers are currently taking a nap. Please try again later!" }
+      ]);
     }
   };
 
