@@ -44,3 +44,47 @@ Tk98/
     │   ├── components/
     │   │   └── ChatBot.tsx     # Chat interface & ReadableStream reader UI
     │   └── App.tsx             # Main application entry point
+
+⚙️ Installation & Setup
+1. Backend Setup
+Navigate to the backend directory:
+
+Bash
+cd backend
+Create and activate a Python virtual environment:
+
+Bash
+python -m venv venv
+# On Windows:
+.\venv\Scripts\activate
+# On macOS/Linux:
+source venv/bin/activate
+Install dependencies:
+
+Bash
+pip install -r requirements.txt
+Create a .env file in the root of the /backend folder and add your free Google AI Studio key:
+
+Plaintext
+AI_API_KEY=your_gemini_api_key_here
+Spin up the development server:
+
+Bash
+uvicorn main:app --reload --port 8002
+2. Frontend Setup
+Navigate to your frontend directory (adjust according to your structure):
+
+Bash
+cd ../frontend
+Install npm packages:
+
+Bash
+npm install
+Start the Vite/React development server:
+
+Bash
+npm run dev
+🔒 Security & Best Practices
+Environment Separation: API credentials and secret tokens are strictly maintained inside the .env context layer and kept out of public version control via .gitignore.
+
+Resource Optimization: The backend leverages native non-blocking async operations (client.aio) alongside target output token caps (max_output_tokens=150) to provide high execution speeds on a zero-dollar runtime footprint.
