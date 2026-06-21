@@ -3,6 +3,7 @@ import Hero from "./components/Hero";
 import Skills from "./components/Skills";
 import Projects from "./components/Projects"; // Assuming you saved the Projects component
 import ChatBot from "./components/ChatBot";
+import Joureny from "./components/Journey";
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
         <Hero />
         <Skills />
         <Projects />
+        <Joureny/>
       </main>
 
       {/* Add the global ChatBot here */}

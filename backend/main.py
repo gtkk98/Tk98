@@ -11,7 +11,8 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=["http://localhost:5173", # Keep local for testing
+        "https://mindcare-apllication.web.app"],
     allow_methods=["*"],
     allow_headers=["*"],
 )

@@ -40,7 +40,7 @@ export default function ChatBot() {
     try {
       // Send to our FastAPI backend
       // Note: In production, change this URL to your deployed Google Cloud Run URL
-      const response = await fetch("http://localhost:8000/api/chat", {
+      const response = await fetch("http://localhost:8002/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message: userMsg }),
