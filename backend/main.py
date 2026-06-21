@@ -1,41 +1,45 @@
-from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
-from app.services.ai_service import get_ai_response
-from pydantic import BaseModel
 import os
 import resend
-from pydantic import BaseModel, EmailStr
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
+from app.services.ai_service import get_ai_response # Assuming you still have this!
 
-app = FastAPI(
-    title = "TK98 Portfolio - AI Powered",
-    description= "Backend for AI Chatbot and Portfolio services",
-    version = "1.0.0"
-)
-
+# Initialize resend with your API key
 resend.api_key = os.getenv("RESEND_API_KEY")
 
+app = FastAPI()
+
+# --- MIDDLEWARE ---
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", # Keep local for testing
-        "https://mindcare-apllication.web.app"],
+    allow_origins=[
+        "http://localhost:5173", 
+        "https://mindcare-apllication.web.app" 
+    ],
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-class ChatResquest(BaseModel):
-    name: str
-    email: EmailStr
+# --- 1. DEFINE ALL MODELS FIRST ---
+class ChatRequest(BaseModel):
     message: str
 
-@app.get("/api/chat")
-async def chat(response: ChatResquest):
+class ContactRequest(BaseModel):
+    name: str
+    email: str  # <--- Changed this from EmailStr to str
+    message: str
+
+# --- 2. DEFINE ALL ROUTES SECOND ---
+
+@app.post("/api/chat")
+async def chat(request: ChatRequest):
     response = await get_ai_response(request.message)
     return {"reply": response['choices'][0]['message']['content']}
 
 @app.post("/api/contact")
 async def contact_form(request: ContactRequest):
     try:
-        # Send email via Resend
         params = {
             "from": "Portfolio Contact <onboarding@resend.dev>",
             "to": os.getenv("NOTIFICATION_EMAIL"),

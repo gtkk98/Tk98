@@ -12,7 +12,7 @@ export default function Contact() {
 
     try {
       // In production, change this to your deployed Google Cloud Run URL
-      const response = await fetch("http://localhost:8000/api/contact", {
+      const response = await fetch("http://localhost:8002/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
