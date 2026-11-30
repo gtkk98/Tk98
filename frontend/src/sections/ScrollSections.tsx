@@ -445,7 +445,7 @@ export function ConvergenceSection() {
         </div>
 
         <div className="flex flex-col gap-4">
-          <MagneticLink href="mailto:your_email@example.com" label="Send a Message" subLabel="DIRECT EMAIL" />
+          <MagneticLink href="mailto:gihanthilina1997@gmail.com" label="Send a Message" subLabel="DIRECT EMAIL" />
           <MagneticLink href="https://github.com/gtkk98" label="GitHub" subLabel="@GTKK98" external />
           <MagneticLink href="https://linkedin.com" label="LinkedIn" subLabel="THILINA KUMARASIRI" external />
         </div>
