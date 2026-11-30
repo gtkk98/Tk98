@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import ChatBot from '../components/ChatBot';
+import AIGreetingPopup from '../components/AIGreetingPopup';
 import { StudioNav } from '../components/StudioNav';
 import { EdgeMetrics } from '../components/EdgeMetrics';
 import { HeroSection, DispersionSection, FlowSection, ConvergenceSection } from '../sections/ScrollSections';
@@ -20,8 +20,8 @@ export function PortfolioPage() {
         backgroundColor: '#0A0A0C',
       }}
     >
-      {/* ── AI Chat Bot (greeting overlay) ── */}
-      <ChatBot />
+      {/* Welcome popup */}
+      <AIGreetingPopup />
 
       {/* ── Fixed UI chrome (z-index: 40–50) ── */}
       <StudioNav

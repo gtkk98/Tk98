@@ -3,14 +3,11 @@ from pathlib import Path
 
 import resend
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field, field_validator
-from fastapi.responses import StreamingResponse
+from pydantic import BaseModel
 
 load_dotenv(Path(__file__).resolve().parent / ".env")
-
-from app.services.ai_service import get_ai_response_stream
 
 # Initialize Resend with its API key.
 resend.api_key = os.getenv("RESEND_API_KEY")
@@ -33,17 +30,6 @@ app.add_middleware(
 )
 
 # --- 1. DEFINE ALL MODELS FIRST ---
-class ChatRequest(BaseModel):
-    message: str = Field(min_length=1, max_length=2000)
-
-    @field_validator("message")
-    @classmethod
-    def message_must_not_be_blank(cls, value: str) -> str:
-        value = value.strip()
-        if not value:
-            raise ValueError("Message cannot be blank")
-        return value
-
 class ContactRequest(BaseModel):
     name: str
     email: str  # <--- Changed this from EmailStr to str
@@ -55,15 +41,6 @@ class ContactRequest(BaseModel):
 async def health():
     return {"status": "ok"}
 
-@app.post("/api/chat")
-async def chat(request: ChatRequest):
-    if not os.getenv("AI_API_KEY"):
-        raise HTTPException(status_code=503, detail="Chat service is not configured")
-
-    return StreamingResponse(
-        get_ai_response_stream(request.message), 
-        media_type="text/plain"
-    )
 @app.post("/api/contact")
 async def contact_form(request: ContactRequest):
     try:

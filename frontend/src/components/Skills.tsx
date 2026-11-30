@@ -28,7 +28,7 @@ const categories: CategoryConfig[] = [
     particleColor: "bg-fuchsia-100/70",
     layout: "stack",
     skills: [
-      { name: "AI Chat Bot", icon: <FaRobot className="text-cyan-400" /> },
+      { name: "AI Agents", icon: <FaRobot className="text-cyan-400" /> },
       { name: "LLM Integration", icon: <SiOpenai className="text-emerald-400" /> },
     ],
   },
