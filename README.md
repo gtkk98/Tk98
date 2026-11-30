@@ -100,6 +100,8 @@ Then run `npm run build` and deploy the `frontend` directory with Firebase Hosti
 
 Push changes to `main` to build and deploy the frontend through `.github/workflows/deploy-pages.yml`. The site will be published at `https://gtkk98.github.io/Tk98/` after GitHub Pages is enabled with **GitHub Actions** as its publishing source in the repository settings.
 
+If GitHub reports that Pages is not enabled, add a fine-grained personal access token as the repository Actions secret `PAGES_ENABLEMENT_TOKEN`, with **Pages: Read and write** access for this repository. The workflow uses this token only to enable the Pages site; once enabled, normal deployments use `GITHUB_TOKEN`.
+
 The chatbot also needs a publicly reachable backend. Add a repository Actions variable named `VITE_API_URL` with the backend's HTTPS origin under **Settings → Secrets and variables → Actions → Variables**. Do not put API keys in this frontend variable; browser code is public. If `VITE_API_URL` is unset, the deployed site displays a backend configuration message instead of calling localhost.
 🔒 Security & Best Practices
 Environment Separation: API credentials and secret tokens are strictly maintained inside the .env context layer and kept out of public version control via .gitignore.
