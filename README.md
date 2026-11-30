@@ -95,6 +95,12 @@ VITE_API_URL=https://your-backend-service-url
 ```
 
 Then run `npm run build` and deploy the `frontend` directory with Firebase Hosting. The backend CORS origins must include the Firebase Hosting domain.
+
+## GitHub Pages Deployment
+
+Push changes to `main` to build and deploy the frontend through `.github/workflows/deploy-pages.yml`. The site will be published at `https://gtkk98.github.io/Tk98/` after GitHub Pages is enabled with **GitHub Actions** as its publishing source in the repository settings.
+
+The chatbot also needs a publicly reachable backend. Add a repository Actions variable named `VITE_API_URL` with the backend's HTTPS origin under **Settings → Secrets and variables → Actions → Variables**. Do not put API keys in this frontend variable; browser code is public. If `VITE_API_URL` is unset, the deployed site displays a backend configuration message instead of calling localhost.
 🔒 Security & Best Practices
 Environment Separation: API credentials and secret tokens are strictly maintained inside the .env context layer and kept out of public version control via .gitignore.
 

@@ -26,6 +26,7 @@ app.add_middleware(
         "http://localhost:4173",
         "https://mindcare-apllication.web.app",
         "https://mindcare-apllication.firebaseapp.com",
+        "https://gtkk98.github.io",
     ],
     allow_methods=["*"],
     allow_headers=["*"],

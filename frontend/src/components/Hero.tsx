@@ -42,7 +42,7 @@ export default function Hero() {
           {/* Download Resume Button */}
           {/* NOTE: Ensure you place a 'resume.pdf' file inside your frontend/public/ folder! */}
           <a 
-            href="/G. G. Thilina Kumarasiri - OUSL Undergraduate.pdf" 
+            href={`${import.meta.env.BASE_URL}G. G. Thilina Kumarasiri - OUSL Undergraduate.pdf`}
             download="G. G. Thilina Kumarasiri - OUSL Undergraduate.pdf"
             className="px-8 py-3 rounded-lg border border-white/30 hover:bg-white/10 text-white font-medium transition-colors"
           >
