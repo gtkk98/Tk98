@@ -1,25 +1,88 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
+:root {
+  --bg-studio: #0A0A0C;
+  --text-primary: #F5F5F0;
+  --text-secondary: #9A9A9A;
+  --accent-amber: #FF8A00;
+  --accent-gold: #FFB84D;
+  --hairline: rgba(26, 26, 26, 0.1);
+}
 
 @layer base {
+  html {
+    background-color: var(--bg-studio);
+    color: var(--text-primary);
+    font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: hidden;
+  }
+
   body {
-    /* Smooth transition when the user clicks the toggle */
-    @apply transition-colors duration-300 ease-in-out;
-    @apply bg-slate-50 text-slate-900;
-  }
-
-  .dark body {
-    @apply bg-slate-900 text-slate-50;
+    background-color: var(--bg-studio);
+    color: var(--text-primary);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
   }
 }
 
-.skills-section {
-  background: radial-gradient(ellipse at top, rgb(15 40 55) 0%, rgb(8 15 30) 45%, rgb(6 10 20) 100%);
-  border-radius: 1.5rem;
+html.lenis,
+html.lenis body {
+  height: auto;
 }
 
-.skills-hex-bg {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 0 L56 16 L56 48 L28 64 L0 48 L0 16 Z' fill='none' stroke='%2322d3ee' stroke-width='0.5' opacity='0.15'/%3E%3C/svg%3E");
-  background-size: 56px 100px;
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.font-editorial {
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+}
+
+.font-micro {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* Subtle custom scrollbar keeping studio tone */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0A0C;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(26, 26, 26, 0.18);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 138, 0, 0.55);
+}
+
+@keyframes subtlePulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: translateY(0px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(4px);
+  }
+}
+
+.animate-scroll-cue {
+  animation: subtlePulse 2.4s ease-in-out infinite;
 }

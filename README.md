@@ -54,10 +54,11 @@ cd backend
 Create and activate a Python virtual environment:
 
 Bash
-python -m venv venv
 # On Windows:
+py -3.11 -m venv venv
 .\venv\Scripts\activate
 # On macOS/Linux:
+python3.11 -m venv venv
 source venv/bin/activate
 Install dependencies:
 
@@ -84,6 +85,16 @@ Start the Vite/React development server:
 
 Bash
 npm run dev
+
+The Vite development server proxies `/api` requests to the backend at `http://127.0.0.1:8002`.
+
+For Firebase Hosting, the backend must be deployed to a public HTTPS URL. Create `frontend/.env.production.local` with that service URL before building and deploying:
+
+```text
+VITE_API_URL=https://your-backend-service-url
+```
+
+Then run `npm run build` and deploy the `frontend` directory with Firebase Hosting. The backend CORS origins must include the Firebase Hosting domain.
 🔒 Security & Best Practices
 Environment Separation: API credentials and secret tokens are strictly maintained inside the .env context layer and kept out of public version control via .gitignore.
 

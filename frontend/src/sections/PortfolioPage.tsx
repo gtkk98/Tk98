@@ -1,0 +1,90 @@
+import { useRef } from 'react';
+import ChatBot from '../components/ChatBot';
+import { StudioNav } from '../components/StudioNav';
+import { EdgeMetrics } from '../components/EdgeMetrics';
+import { HeroSection, DispersionSection, FlowSection, ConvergenceSection } from '../sections/ScrollSections';
+import { useScrollTimeline } from '../hooks/useScrollTimeline';
+
+export function PortfolioPage() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { uiMetrics, scrollToStage } = useScrollTimeline(
+    containerRef as React.RefObject<HTMLElement | null>
+  );
+
+  return (
+    <div
+      ref={containerRef}
+      className="relative"
+      style={{
+        minHeight: '450vh',          // 4-stage scroll: each stage ≈ 1 viewport
+        backgroundColor: '#0A0A0C',
+      }}
+    >
+      {/* ── AI Chat Bot (greeting overlay) ── */}
+      <ChatBot />
+
+      {/* ── Fixed UI chrome (z-index: 40–50) ── */}
+      <StudioNav
+        stageIndex={uiMetrics.stageIndex}
+        stageLabel={uiMetrics.stageLabel}
+        onNavigate={scrollToStage}
+      />
+
+      <EdgeMetrics
+        percent={uiMetrics.percent}
+        stageIndex={uiMetrics.stageIndex}
+        stageProgress={uiMetrics.stageProgress}
+        coords={uiMetrics.coords}
+        morphState={uiMetrics.morphState}
+      />
+
+      {/* ── Scrollable editorial sections (z-index: 10) ── */}
+      <main
+        className="relative"
+        style={{ zIndex: 10 }}
+      >
+        {/* Stage 1: 0–25% — Hero Form */}
+        <HeroSection />
+
+        {/* Breathing spacer between sections */}
+        <div style={{ height: '12vh' }} aria-hidden="true" />
+
+        {/* Stage 2: 25–50% — Particle Dispersion */}
+        <DispersionSection />
+
+        <div style={{ height: '12vh' }} aria-hidden="true" />
+
+        {/* Stage 3: 50–75% — Fiber Splines */}
+        <FlowSection />
+
+        <div style={{ height: '12vh' }} aria-hidden="true" />
+
+        {/* Stage 4: 75–100% — Coiled Torus / Contact */}
+        <ConvergenceSection />
+
+        {/* Footer */}
+        <footer
+          className="relative flex items-center justify-between px-14 md:px-20 lg:px-28 py-10"
+          style={{
+          borderTop: '1px solid rgba(255,255,255,0.08)',
+          zIndex: 10,
+        }}
+        >
+          <span className="font-micro" style={{ fontSize: '10px', color: '#B8B8B8', letterSpacing: '0.16em' }}>
+            © 2026 THILINA KUMARASIRI — TK98.
+          </span>
+          <div className="flex items-center gap-6">
+            <span className="font-micro" style={{ fontSize: '10px', color: 'rgba(255,255,255,0.3)', letterSpacing: '0.12em' }}>
+              · GSAP · LENIS · REACT · TYPESCRIPT
+            </span>
+            <div
+              className="w-[5px] h-[5px] rounded-full"
+              style={{ backgroundColor: '#FF8A00', boxShadow: '0 0 6px 2px rgba(255,138,0,0.4)' }}
+            />
+          </div>
+        </footer>
+      </main>
+    </div>
+  );
+}
+

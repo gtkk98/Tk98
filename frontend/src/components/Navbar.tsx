@@ -4,18 +4,18 @@ export default function Navbar() {
   const { isDarkMode, toggleDarkMode } = useDarkMode();
 
   return (
-    <nav className="fixed w-full top-0 z-50 backdrop-blur-md bg-white/70 dark:bg-slate-900/70 border-b border-slate-200 dark:border-slate-800">
+    <nav className="fixed w-full top-0 z-50 backdrop-blur-md bg-black/50 border-b border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <div className="flex-shrink-0 font-bold text-xl tracking-tighter text-blue-600 dark:text-blue-400">
+          <div className="flex-shrink-0 font-medium text-xl tracking-tighter text-[#FF8A00]">
             Tk98.
           </div>
 
           {/* Theme Toggle Button */}
           <button
             onClick={toggleDarkMode}
-            className="p-2 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors"
+            className="p-2 rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors"
             aria-label="Toggle Dark Mode"
           >
             {isDarkMode ? (

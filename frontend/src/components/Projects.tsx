@@ -13,7 +13,7 @@ export default function Projects() {
 
   return (
     <section id="projects" className="py-20 px-4">
-      <h2 className="text-3xl font-bold text-center mb-10">Featured Projects</h2>
+      <h2 className="text-3xl font-medium text-center mb-10">Featured Projects</h2>
       
       {/* Filter Buttons */}
       <div className="flex justify-center gap-4 mb-10 flex-wrap">
@@ -22,7 +22,7 @@ export default function Projects() {
             key={tag}
             onClick={() => setActiveTag(tag)}
             className={`px-4 py-2 rounded-full transition-all ${
-              activeTag === tag ? "bg-blue-600 text-white" : "bg-slate-200 dark:bg-slate-800"
+              activeTag === tag ? "bg-blue-600 text-white" : "bg-white/10 border border-white/10 text-[#B8B8B8]"
             }`}
           >
             {tag}
@@ -40,12 +40,12 @@ export default function Projects() {
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9 }}
-              className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800"
+              className="bg-white/5 p-6 rounded-2xl border border-white/10"
             >
-              <h3 className="text-xl font-bold mb-2">{project.title}</h3>
-              <p className="text-slate-600 dark:text-slate-400 mb-4">{project.description}</p>
+              <h3 className="text-xl font-medium mb-2 text-white">{project.title}</h3>
+              <p className="text-[#B8B8B8] mb-4">{project.description}</p>
               <div className="flex gap-2">
-                {project.tags.map(t => <span key={t} className="text-xs text-blue-500 font-bold">#{t}</span>)}
+                {project.tags.map(t => <span key={t} className="text-xs text-blue-400 font-medium">#{t}</span>)}
               </div>
             </motion.div>
           ))}

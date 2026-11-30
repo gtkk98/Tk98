@@ -1,11 +1,12 @@
 import os
+from pathlib import Path
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
-load_dotenv()
-
-client = genai.Client(api_key=os.getenv("AI_API_KEY"))
+# Load backend/.env whether Uvicorn is started from the repository root or
+# from the backend directory.
+load_dotenv(Path(__file__).resolve().parents[2] / ".env")
 
 # Create a detailed portfolio context for the AI
 PORTFOLIO_CONTEXT = """
@@ -36,6 +37,11 @@ Here is the official information about Tk98:
 
 async def get_ai_response_stream(user_message: str):
     try:
+        api_key = os.getenv("AI_API_KEY")
+        if not api_key:
+            raise RuntimeError("AI_API_KEY is not configured")
+
+        client = genai.Client(api_key=api_key)
         response_stream = await client.aio.models.generate_content_stream(
             model='gemini-2.5-flash',
             contents=user_message,
