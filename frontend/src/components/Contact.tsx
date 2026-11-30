@@ -47,7 +47,7 @@ export default function Contact() {
           <div className="flex gap-6 text-2xl">
             <a href="https://github.com/tk98" target="_blank" rel="noreferrer" className="text-[#B8B8B8] hover:text-blue-500 transition-colors"><FaGithub /></a>
             <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="text-[#B8B8B8] hover:text-blue-500 transition-colors"><FaLinkedin /></a>
-            <a href="mailto:your_email@example.com" className="text-[#B8B8B8] hover:text-blue-500 transition-colors"><FaEnvelope /></a>
+            <a href="mailto:gihanthilina1997@gmail.com" className="text-[#B8B8B8] hover:text-blue-500 transition-colors"><FaEnvelope /></a>
           </div>
         </div>
 
