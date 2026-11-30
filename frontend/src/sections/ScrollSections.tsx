@@ -283,7 +283,7 @@ export function HeroSection() {
         <div className="flex flex-col gap-5">
           <MagneticLink href="#stage-4" label="View Featured Work" subLabel="4 AI-POWERED PROJECTS" />
           <MagneticLink
-            href={`${import.meta.env.BASE_URL}G. G. Thilina Kumarasiri - OUSL Undergraduate.pdf`}
+            href={`${import.meta.env.BASE_URL}G. G. Thilina Kumarasiri - OUSL Undergraduate copy.pdf`}
             label="Download Résumé"
             subLabel="PDF — OUSL UNDERGRADUATE"
           />
