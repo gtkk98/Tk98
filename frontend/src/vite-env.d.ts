@@ -16,16 +16,3 @@ declare module '*.frag' {
   const content: string;
   export default content;
 }
-
-// Lenis type augmentation — the lenis package ships its own types from v1.1+
-// but we also declare the scroll event shape we use
-declare module 'lenis' {
-  interface LenisOptions {
-    duration?: number;
-    easing?: (t: number) => number;
-    smoothWheel?: boolean;
-    wheelMultiplier?: number;
-    touchMultiplier?: number;
-  }
-}
-
