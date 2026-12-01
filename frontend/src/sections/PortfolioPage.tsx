@@ -1,12 +1,15 @@
 import { useRef } from 'react';
+import { useDarkMode } from '../hooks/useDarkMode';
 import AIGreetingPopup from '../components/AIGreetingPopup';
 import { StudioNav } from '../components/StudioNav';
+import { AnnouncementBar } from '../components/AnnouncementBar';
 import { EdgeMetrics } from '../components/EdgeMetrics';
 import { HeroSection, DispersionSection, FlowSection, ConvergenceSection } from '../sections/ScrollSections';
 import { useScrollTimeline } from '../hooks/useScrollTimeline';
 
 export function PortfolioPage() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const { isDarkMode, toggleDarkMode } = useDarkMode();
   const { uiMetrics, scrollToStage } = useScrollTimeline(
     containerRef as React.RefObject<HTMLElement | null>
   );
@@ -17,17 +20,22 @@ export function PortfolioPage() {
       className="relative"
       style={{
         minHeight: '450vh',          // 4-stage scroll: each stage ≈ 1 viewport
-        backgroundColor: '#0A0A0C',
+        backgroundColor: 'var(--bg-studio)',
+        color: 'var(--text-primary)',
       }}
     >
+      <div className="ambient-background" aria-hidden="true" />
       {/* Welcome popup */}
       <AIGreetingPopup />
 
       {/* ── Fixed UI chrome (z-index: 40–50) ── */}
+      <AnnouncementBar />
       <StudioNav
         stageIndex={uiMetrics.stageIndex}
         stageLabel={uiMetrics.stageLabel}
         onNavigate={scrollToStage}
+        isDarkMode={isDarkMode}
+        onToggleTheme={toggleDarkMode}
       />
 
       <EdgeMetrics

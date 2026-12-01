@@ -1,11 +1,12 @@
+﻿import { useEffect, useRef, useState } from 'react';
 import { EditorialBlock, EditorialHeadline, EditorialBody, MetricCallout } from '../components/EditorialBlock';
 import { MagneticLink, TagChip } from '../components/MagneticLink';
 import { projects } from '../data/projects';
 import { motion, useReducedMotion } from 'motion/react';
 
-const STACK_TAGS = ['Python', 'Google Cloud', 'Firebase', 'FastAPI', 'Docker', 'LlamaIndex', 'XGBoost', 'OpenAI', 'React', 'TypeScript', 'JAVA',];
+const STACK_TAGS = ['Python', 'CI/CD', 'Google Cloud', 'Firebase', 'FastAPI', 'Docker', 'LlamaIndex', 'XGBoost', 'OpenAI', 'React', 'TypeScript', 'JAVA',];
 
-function RobotHeadBackground() {
+function RobotHeadBackground({ energized }: { energized: boolean }) {
   const reduceMotion = useReducedMotion();
 
   return (
@@ -14,8 +15,8 @@ function RobotHeadBackground() {
         className="absolute top-1/2 -translate-y-1/2"
         style={{
           left: 'clamp(190px, 46vw, 690px)',
-          width: 'clamp(220px, 39vw, 520px)',
-          opacity: 0.28,
+          width: 'clamp(260px, 43vw, 590px)',
+          opacity: 0.42,
           maskImage: 'radial-gradient(ellipse at center, black 35%, transparent 76%)',
           WebkitMaskImage: 'radial-gradient(ellipse at center, black 35%, transparent 76%)',
         }}
@@ -24,23 +25,49 @@ function RobotHeadBackground() {
       >
         <svg viewBox="0 0 480 520" fill="none" className="block h-auto w-full">
           <defs>
-            <linearGradient id="robot-metal" x1="110" y1="100" x2="370" y2="420" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#FFB84D" stopOpacity=".78" />
-              <stop offset="1" stopColor="#FF8A00" stopOpacity=".2" />
+            <linearGradient id="robot-metal" x1="106" y1="98" x2="370" y2="408" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#FFE0A3" stopOpacity=".94" />
+              <stop offset=".42" stopColor="#FF9F32" stopOpacity=".8" />
+              <stop offset="1" stopColor="#A84413" stopOpacity=".5" />
             </linearGradient>
-            <radialGradient id="robot-eye" cx="0" cy="0" r="1" gradientTransform="translate(0 0) rotate(90) scale(28)">
-              <stop stopColor="#FFB84D" />
+            <linearGradient id="robot-shell" x1="145" y1="110" x2="342" y2="394" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#525762" />
+              <stop offset=".22" stopColor="#30343D" />
+              <stop offset=".62" stopColor="#171A21" />
+              <stop offset="1" stopColor="#3B3E46" />
+            </linearGradient>
+            <linearGradient id="robot-glass" x1="165" y1="176" x2="329" y2="292" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#253642" />
+              <stop offset=".48" stopColor="#101820" />
+              <stop offset="1" stopColor="#080B10" />
+            </linearGradient>
+            <linearGradient id="robot-reflection" x1="154" y1="173" x2="322" y2="235" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#DDF7FF" stopOpacity=".22" />
+              <stop offset="1" stopColor="#DDF7FF" stopOpacity="0" />
+            </linearGradient>
+            <radialGradient id="robot-eye" cx="0" cy="0" r="1" gradientTransform="translate(0 0) rotate(90) scale(34)">
+              <stop stopColor="#FFF1CB" />
+              <stop offset=".2" stopColor="#FFB84D" stopOpacity=".92" />
               <stop offset="1" stopColor="#FF8A00" stopOpacity="0" />
             </radialGradient>
-            <filter id="robot-glow" x="-100%" y="-100%" width="300%" height="300%">
-              <feGaussianBlur stdDeviation="7" result="blur" />
+            <radialGradient id="robot-eye-red" cx="0" cy="0" r="1" gradientTransform="translate(0 0) rotate(90) scale(38)">
+              <stop stopColor="#FFF5F5" />
+              <stop offset=".18" stopColor="#FF3348" />
+              <stop offset=".48" stopColor="#E50924" stopOpacity=".94" />
+              <stop offset="1" stopColor="#D6001C" stopOpacity="0" />
+            </radialGradient>
+            <filter id="robot-glow" x="-80%" y="-80%" width="260%" height="260%">
+              <feGaussianBlur stdDeviation="5" result="blur" />
               <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+            </filter>
+            <filter id="robot-shadow" x="-30%" y="-25%" width="160%" height="170%">
+              <feDropShadow dx="0" dy="14" stdDeviation="15" floodColor="#000000" floodOpacity=".55" />
             </filter>
           </defs>
 
           <motion.ellipse
             cx="240" cy="260" rx="205" ry="142"
-            stroke="#FF8A00" strokeOpacity=".35" strokeWidth="1"
+            stroke={energized ? '#FF263F' : '#FF8A00'} strokeOpacity={energized ? '.72' : '.35'} strokeWidth="1"
             strokeDasharray="3 11"
             style={{ transformOrigin: '240px 260px' }}
             animate={reduceMotion ? undefined : { rotate: 360 }}
@@ -48,50 +75,74 @@ function RobotHeadBackground() {
           />
           <ellipse cx="240" cy="260" rx="184" ry="194" stroke="#FFB84D" strokeOpacity=".14" strokeWidth="1" />
 
-          {/* Antenna and side audio sensors */}
-          <path d="M240 91V63" stroke="url(#robot-metal)" strokeWidth="5" strokeLinecap="round" />
+          {/* Ceramic antenna and recessed side sensor housings */}
+          <path d="M240 91V65" stroke="#A8AFBA" strokeOpacity=".7" strokeWidth="5" strokeLinecap="round" />
+          <path d="M240 90V68" stroke="url(#robot-metal)" strokeWidth="2" strokeLinecap="round" />
           <motion.circle
-            cx="240" cy="51" r="11" fill="#FF8A00" fillOpacity=".18" stroke="#FFB84D" strokeWidth="2"
+            cx="240" cy="51" r="12" fill="#1A2028" stroke="url(#robot-metal)" strokeWidth="2"
             animate={reduceMotion ? undefined : { opacity: [.55, 1, .55], scale: [1, 1.16, 1] }}
             transition={reduceMotion ? undefined : { duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
           />
-          <path d="M114 208H82v89h32M366 208h32v89h-32" stroke="url(#robot-metal)" strokeWidth="8" strokeLinejoin="round" />
-          <path d="M91 226v52m298-52v52" stroke="#FF8A00" strokeOpacity=".58" strokeWidth="3" strokeLinecap="round" />
+          <circle cx="240" cy="51" r="4" fill="#FFB84D" filter="url(#robot-glow)" />
+          <path d="M119 202h-28a10 10 0 0 0-10 10v75a10 10 0 0 0 10 10h29m242-95h28a10 10 0 0 1 10 10v75a10 10 0 0 1-10 10h-29" fill="#1A1D24" stroke="url(#robot-metal)" strokeWidth="3" />
+          <path d="M92 222v55m296-55v55" stroke="#9EA6B2" strokeOpacity=".55" strokeWidth="2" strokeLinecap="round" />
+          <circle cx="103" cy="193" r="3" fill="#FFB84D" /><circle cx="377" cy="193" r="3" fill="#FFB84D" />
 
-          {/* Sculpted head shell */}
+          {/* Layered titanium shell */}
+          <ellipse cx="240" cy="425" rx="101" ry="17" fill="#050609" fillOpacity=".5" filter="url(#robot-glow)" />
           <path
             d="M150 125c20-23 52-35 90-35s70 12 90 35l23 38c11 18 17 39 17 61v65c0 28-10 54-28 74l-29 31c-18 19-44 30-71 30h-4c-27 0-53-11-71-30l-29-31c-18-20-28-46-28-74v-65c0-22 6-43 17-61l23-38Z"
-            fill="#0A0A0C" fillOpacity=".72" stroke="url(#robot-metal)" strokeWidth="3"
+            fill="url(#robot-shell)" stroke="url(#robot-metal)" strokeWidth="2.5" filter="url(#robot-shadow)"
           />
-          <path d="M164 148c17-17 43-26 76-26s59 9 76 26" stroke="#FFB84D" strokeOpacity=".45" strokeWidth="2" />
+          <path d="M152 159c14-22 42-44 88-47 45-3 76 17 91 39" stroke="#E6EAF0" strokeOpacity=".26" strokeWidth="2" />
+          <path d="M133 192c-7 17-10 34-10 54v40c0 30 11 57 31 78l22 22" stroke="#AAB1BD" strokeOpacity=".24" strokeWidth="2" />
+          <path d="M347 192c7 17 10 34 10 54v40c0 30-11 57-31 78l-22 22" stroke="#07090D" strokeOpacity=".75" strokeWidth="5" />
+          <path d="M143 177l18-24m176 24-18-24" stroke="url(#robot-metal)" strokeOpacity=".7" strokeWidth="3" strokeLinecap="round" />
 
-          {/* Face display */}
-          <path d="M150 191c0-14 11-25 25-25h130c14 0 25 11 25 25v88c0 14-11 25-25 25H175c-14 0-25-11-25-25v-88Z" fill="#101014" stroke="#FF8A00" strokeOpacity=".38" strokeWidth="2" />
-          <path d="M167 207h146" stroke="#FFB84D" strokeOpacity=".12" strokeWidth="1" />
+          {/* Curved glass faceplate with reflected studio light */}
+          <path d="M151 197c0-13 10-23 23-23h132c13 0 23 10 23 23v77c0 17-13 30-30 30H181c-17 0-30-13-30-30v-77Z" fill="url(#robot-glass)" stroke="#B5C2CE" strokeOpacity=".55" strokeWidth="1.6" />
+          <path d="M158 198c0-9 7-16 16-16h132c8 0 15 6 16 14-34 14-66 21-99 21-24 0-45-5-65-13v-6Z" fill="url(#robot-reflection)" />
+          <path d="M164 286c30 9 122 9 152-1" stroke="#8A98A6" strokeOpacity=".28" strokeWidth="1" />
+          <path d="M169 190h19" stroke="#D8E4ED" strokeOpacity=".5" strokeWidth="2" strokeLinecap="round" />
 
           <motion.g
             filter="url(#robot-glow)"
-            animate={reduceMotion ? undefined : { opacity: [.72, 1, .72] }}
-            transition={reduceMotion ? undefined : { duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
+            animate={reduceMotion ? undefined : energized
+              ? { opacity: [.72, 1, .76], scale: [1, 1.035, 1] }
+              : { opacity: [.72, 1, .72], scale: 1 }}
+            transition={reduceMotion ? undefined : { duration: energized ? 0.8 : 3.4, repeat: Infinity, ease: 'easeInOut' }}
           >
-            <circle cx="198" cy="237" r="30" fill="url(#robot-eye)" opacity=".4" />
-            <circle cx="282" cy="237" r="30" fill="url(#robot-eye)" opacity=".4" />
-            <path d="M185 237c8-11 18-11 26 0-8 11-18 11-26 0Zm84 0c8-11 18-11 26 0-8 11-18 11-26 0Z" fill="#FFB84D" />
+            <circle cx="199" cy="236" r={energized ? 37 : 31} fill={energized ? 'url(#robot-eye-red)' : 'url(#robot-eye)'} opacity={energized ? '.9' : '.52'} />
+            <circle cx="281" cy="236" r={energized ? 37 : 31} fill={energized ? 'url(#robot-eye-red)' : 'url(#robot-eye)'} opacity={energized ? '.9' : '.52'} />
+            <path d="M180 237c10-13 26-13 38 0-12 13-28 13-38 0Zm82 0c12-13 28-13 38 0-12 13-28 13-38 0Z" fill={energized ? '#FF263F' : '#FFCC75'} />
+            <path d="M186 237c7-8 17-8 25 0-8 8-18 8-25 0Zm82 0c8-8 18-8 25 0-7 8-17 8-25 0Z" fill={energized ? '#FFF0F1' : '#FFF4DB'} />
+            {energized && <motion.path
+              d="M174 237h132"
+              stroke="#FF243D"
+              strokeWidth="1.5"
+              strokeDasharray="8 22"
+              animate={reduceMotion ? undefined : { strokeDashoffset: [0, -60], opacity: [.35, .9, .35] }}
+              transition={reduceMotion ? undefined : { duration: 1.1, repeat: Infinity, ease: 'linear' }}
+            />}
           </motion.g>
-          <path d="M201 264h78" stroke="#FF8A00" strokeOpacity=".4" strokeWidth="1" />
+          <path d="M199 267h82" stroke="#9DA9B6" strokeOpacity=".22" strokeWidth="1" />
           <motion.path
-            d="M210 276h60m-48 9h36"
-            stroke="#FFB84D" strokeOpacity=".72" strokeWidth="3" strokeLinecap="round"
+            d="M218 277h44m-32 8h20"
+            stroke="#79D9D2" strokeOpacity=".8" strokeWidth="2.5" strokeLinecap="round"
             animate={reduceMotion ? undefined : { opacity: [.42, .92, .42], scaleX: [1, .82, 1] }}
             transition={reduceMotion ? undefined : { duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
           />
 
-          {/* Neck and floating interface marks */}
-          <path d="M195 391v24m90-24v24m-70 1h50" stroke="url(#robot-metal)" strokeWidth="4" strokeLinecap="round" />
-          <circle cx="77" cy="158" r="4" fill="#FFB84D" />
-          <circle cx="402" cy="345" r="4" fill="#FF8A00" />
+          {/* Jaw vents, neck bearings and small service lights */}
+          <path d="M178 321h18m-13 7h13m91-7h18m-13 7h13" stroke="#D3D9E1" strokeOpacity=".38" strokeWidth="2" strokeLinecap="round" />
+          <circle cx="171" cy="318" r="3" fill="#FF8A00" /><circle cx="309" cy="318" r="3" fill="#35C7B5" />
+          <path d="M195 392v20m90-20v20m-70 4h50" stroke="#AEB6C0" strokeOpacity=".75" strokeWidth="5" strokeLinecap="round" />
+          <path d="M206 400h68v14h-68z" fill="#22262E" stroke="url(#robot-metal)" strokeOpacity=".72" strokeWidth="1.5" />
+          <path d="M188 429c12-8 30-12 52-12s40 4 52 12" stroke="url(#robot-metal)" strokeOpacity=".6" strokeWidth="3" />
+          <circle cx="77" cy="158" r="3" fill="#FFB84D" />
+          <circle cx="402" cy="345" r="3" fill="#35C7B5" />
           <path d="M61 159h-20m378 185h20M337 89l13-13m-200 0 13 13" stroke="#FF8A00" strokeOpacity=".5" strokeWidth="1.5" strokeLinecap="round" />
-          <path d="M101 365h31m216-210h31" stroke="#FFB84D" strokeOpacity=".35" strokeWidth="2" strokeLinecap="round" />
+          <path d="M101 365h31m216-210h31" stroke="#D6DCE5" strokeOpacity=".4" strokeWidth="2" strokeLinecap="round" />
         </svg>
       </motion.div>
     </div>
@@ -99,6 +150,71 @@ function RobotHeadBackground() {
 }
 
 type MotifType = 'dispersion' | 'flow' | 'convergence';
+
+function AiWorkflowChart() {
+  return (
+    <figure className="ai-chart-card" aria-labelledby="ai-chart-title">
+      <figcaption className="mb-3 flex items-start justify-between gap-4">
+        <div>
+          <div className="font-micro mb-1 text-[9px] tracking-[0.18em] text-[#FF8A00]">AI / ML SYSTEM FLOW</div>
+          <h3 id="ai-chart-title" className="font-editorial text-sm font-medium text-[#F5F5F0]">From data to production</h3>
+        </div>
+        <span className="font-micro pt-1 text-[8px] tracking-[0.12em] text-[#B8B8B8]">WORKFLOW</span>
+      </figcaption>
+      <svg viewBox="0 0 440 145" role="img" aria-label="Illustrative AI and machine learning workflow connecting data, training, evaluation, and deployment">
+        <defs>
+          <linearGradient id="ai-flow-gradient" x1="16" y1="0" x2="420" y2="0" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#FF8A00" stopOpacity=".2" />
+            <stop offset=".52" stopColor="#FF8A00" />
+            <stop offset="1" stopColor="#35C7B5" />
+          </linearGradient>
+        </defs>
+        {[32, 65, 98, 131].map((y) => <path key={y} d={`M16 ${y}H424`} className="ai-chart-grid" />)}
+        <path d="M24 112 C72 106 77 85 130 88 S197 60 238 67 S310 42 352 48 S397 27 416 24" fill="none" stroke="url(#ai-flow-gradient)" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="620" className="ai-chart-line" />
+        {[
+          { x: 24, y: 112 }, { x: 130, y: 88 }, { x: 238, y: 67 }, { x: 352, y: 48 }, { x: 416, y: 24 },
+        ].map(({ x, y }) => (
+          <g key={`${x}-${y}`}>
+            <circle cx={x} cy={y} r="7" className="ai-chart-node-halo" />
+            <circle cx={x} cy={y} r="3" className="ai-chart-node" />
+          </g>
+        ))}
+      </svg>
+      <div className="mt-1 grid grid-cols-4 gap-1 font-micro text-[8px] tracking-[0.08em] text-[#B8B8B8]">
+        <span>DATA</span><span>TRAIN</span><span>EVALUATE</span><span className="text-right">DEPLOY</span>
+      </div>
+      <p className="mt-3 font-editorial text-[11px] leading-relaxed text-[#B8B8B8]">An illustrative view of the stages behind a production ML system.</p>
+    </figure>
+  );
+}
+
+function GithubContributions() {
+  return (
+    <div className="github-contributions mt-8 max-w-[540px] rounded-xl border border-white/10 px-4 py-3 backdrop-blur-sm sm:px-5">
+      <div className="mb-3 flex items-center justify-between gap-3">
+        <span className="font-micro text-[9px] tracking-[0.18em] text-[#B8B8B8]">GITHUB CONTRIBUTIONS</span>
+        <a
+          href="https://github.com/gtkk98"
+          target="_blank"
+          rel="noreferrer"
+          className="font-micro text-[9px] tracking-[0.12em] text-[#FF8A00] transition-colors hover:text-[#FFB84D]"
+        >
+          @GTKK98 ↗
+        </a>
+      </div>
+      <a href="https://github.com/gtkk98" target="_blank" rel="noreferrer" aria-label="View gtkk98's GitHub contribution activity">
+        <img
+          className="block h-auto w-full"
+          src="https://ghchart.rshah.org/FF8A00/gtkk98"
+          alt="GitHub contribution chart for gtkk98 over the last year"
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
+      <p className="mt-2 font-editorial text-[10px] text-[#B8B8B8]">Public contribution activity · last 12 months</p>
+    </div>
+  );
+}
 
 function SectionMotif({ type }: { type: MotifType }) {
   const reduceMotion = useReducedMotion();
@@ -232,14 +348,34 @@ function SectionMotif({ type }: { type: MotifType }) {
 
 /** Stage 1 — Hero Form (0–25% scroll) */
 export function HeroSection() {
+  const [robotEnergized, setRobotEnergized] = useState(false);
+  const touchResetRef = useRef<number | undefined>(undefined);
+
+  useEffect(() => () => {
+    if (touchResetRef.current !== undefined) window.clearTimeout(touchResetRef.current);
+  }, []);
+
   return (
     <section
       id="stage-1"
-      className="relative min-h-screen flex flex-col justify-center pl-14 md:pl-20 lg:pl-28 pr-8 max-w-[640px]"
+      className="relative min-h-screen flex flex-col justify-center pl-14 md:pl-20 lg:pl-28 pr-8"
       style={{ paddingTop: '56px' }}
+      onPointerEnter={(event) => {
+        if (event.pointerType === 'mouse' || event.pointerType === 'pen') setRobotEnergized(true);
+      }}
+      onPointerLeave={(event) => {
+        if (event.pointerType !== 'touch') setRobotEnergized(false);
+      }}
+      onPointerDown={(event) => {
+        if (event.pointerType === 'touch') {
+          setRobotEnergized(true);
+          if (touchResetRef.current !== undefined) window.clearTimeout(touchResetRef.current);
+          touchResetRef.current = window.setTimeout(() => setRobotEnergized(false), 1800);
+        }
+      }}
     >
-      <RobotHeadBackground />
-      <EditorialBlock stageCode="01 / FORM" className="relative z-10">
+      <RobotHeadBackground energized={robotEnergized} />
+      <EditorialBlock stageCode="01 / FORM" className="relative z-10 max-w-[640px]">
         {/* Pre-title label */}
         <div className="font-micro mb-6" style={{ fontSize: '11px', letterSpacing: '0.22em', color: '#6E6D6B' }}>
           AVAILABLE FOR OPPORTUNITIES — 2026
@@ -268,7 +404,7 @@ export function HeroSection() {
             Thilina Kumarasiri
           </span>
           <span className="font-micro ml-3" style={{ fontSize: '10px', color: '#6E6D6B', letterSpacing: '0.14em' }}>
-            AI · ML · PYTHON · GOOGLE CLOUDE · DOCKER
+            AI · ML · CI\CD · PYTHON · GOOGLE CLOUDE · DOCKER
           </span>
         </div>
 
@@ -302,6 +438,7 @@ export function HeroSection() {
           </span>
         </div>
       </EditorialBlock>
+      <GithubContributions />
     </section>
   );
 }
@@ -336,6 +473,7 @@ export function DispersionSection() {
           ))}
         </div>
       </EditorialBlock>
+      <AiWorkflowChart />
     </section>
   );
 }

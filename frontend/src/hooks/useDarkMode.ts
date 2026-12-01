@@ -14,9 +14,11 @@ export function useDarkMode() {
     const html = document.documentElement;
     if (isDarkMode) {
       html.classList.add("dark");
+      html.classList.remove("light-theme");
       localStorage.setItem("theme", "dark");
     } else {
       html.classList.remove("dark");
+      html.classList.add("light-theme");
       localStorage.setItem("theme", "light");
     }
   }, [isDarkMode]);
