@@ -4,16 +4,18 @@ interface StudioNavProps {
   onNavigate: (index: number) => void;
   isDarkMode: boolean;
   onToggleTheme: () => void;
+  onNavigateAchievements: () => void;
 }
 
-const NAV_LINKS = [
-  { label: 'Work', stage: 3 },
+const NAV_LINKS: { label: string; stage: number; desktopOnly?: boolean }[] = [
+  { label: 'Work', stage: 4 },
   { label: 'Stack', stage: 1 },
-  { label: 'About', stage: 2 },
-  { label: 'Contact', stage: 3 },
-] as const;
+  { label: 'About', stage: 3 },
+  { label: 'Achievements', stage: 2, desktopOnly: true },
+  { label: 'Contact', stage: 4 },
+];
 
-export function StudioNav({ stageIndex, stageLabel, onNavigate, isDarkMode, onToggleTheme }: StudioNavProps) {
+export function StudioNav({ stageIndex, stageLabel, onNavigate, isDarkMode, onToggleTheme, onNavigateAchievements }: StudioNavProps) {
   return (
     <nav
       className="fixed top-[34px] left-0 right-0 z-50 flex items-center justify-between px-7 md:px-12 h-[56px]"
@@ -38,7 +40,7 @@ export function StudioNav({ stageIndex, stageLabel, onNavigate, isDarkMode, onTo
           {stageLabel}
         </span>
         <div className="flex gap-[5px] ml-2">
-          {[0, 1, 2, 3].map((i) => (
+          {[0, 1, 2, 3, 4].map((i) => (
             <button
               key={i}
               onClick={() => onNavigate(i)}
@@ -55,11 +57,11 @@ export function StudioNav({ stageIndex, stageLabel, onNavigate, isDarkMode, onTo
 
       {/* Nav links */}
       <div className="flex items-center gap-3 sm:gap-5 md:gap-8">
-        {NAV_LINKS.map(({ label, stage }) => (
+        {NAV_LINKS.map(({ label, stage, desktopOnly = false }) => (
           <button
             key={label}
-            onClick={() => onNavigate(stage)}
-            className="font-micro text-[#B8B8B8] hover:text-[#F5F5F0] transition-colors duration-200 cursor-pointer"
+            onClick={() => label === 'Achievements' ? onNavigateAchievements() : onNavigate(stage)}
+            className={`${desktopOnly ? 'hidden xl:block ' : ''}font-micro text-[#B8B8B8] hover:text-[#F5F5F0] transition-colors duration-200 cursor-pointer`}
             style={{ fontSize: '11px', letterSpacing: '0.16em' }}
           >
             {label}

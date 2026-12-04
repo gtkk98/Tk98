@@ -8,7 +8,7 @@ gsap.registerPlugin(ScrollTrigger);
 export interface ScrollState {
   /** Normalized global scroll progress [0, 1] */
   progress: number;
-  /** Current stage index (0..3) */
+  /** Current stage index (0..4) */
   stageIndex: number;
   /** Normalized progress within the current stage [0, 1] */
   stageProgress: number;
@@ -23,6 +23,7 @@ export interface ScrollState {
 export interface UIMetrics {
   progress: number;
   percent: number;
+  velocity: number;
   stageIndex: number;
   stageProgress: number;
   stageLabel: string;
@@ -31,34 +32,11 @@ export interface UIMetrics {
 }
 
 export const STAGE_METADATA = [
-  {
-    index: 0,
-    code: '01',
-    label: 'FORM / SCULPTURE',
-    morphState: 'ALABASTER_BUST',
-    range: [0, 0.25] as const,
-  },
-  {
-    index: 1,
-    code: '02',
-    label: 'DISPERSION / LATTICE',
-    morphState: 'PARTICLE_SPHERE',
-    range: [0.25, 0.5] as const,
-  },
-  {
-    index: 2,
-    code: '03',
-    label: 'FLOW / CONDUIT',
-    morphState: 'OPTICAL_SPLINES',
-    range: [0.5, 0.75] as const,
-  },
-  {
-    index: 3,
-    code: '04',
-    label: 'CONVERGENCE / RING',
-    morphState: 'COILED_TORUS',
-    range: [0.75, 1.0] as const,
-  },
+  { index: 0, code: '01', label: 'HERO / KITSUNE', morphState: 'CYBER_KITSUNE', range: [0, 0.2] as const },
+  { index: 1, code: '02', label: 'STACK / SYSTEMS', morphState: 'ONI_SAMURAI', range: [0.2, 0.4] as const },
+  { index: 2, code: '03', label: 'ACHIEVEMENTS / ROBOTICS', morphState: 'ROBOTIC_GUARDIAN', range: [0.4, 0.6] as const },
+  { index: 3, code: '04', label: 'ABOUT / FLOW', morphState: 'CYBERNETIC_SAMURAI', range: [0.6, 0.8] as const },
+  { index: 4, code: '05', label: 'PROJECTS / CONTACT', morphState: 'ARMORED_SAMURAI', range: [0.8, 1] as const },
 ] as const;
 
 export function getStageFromProgress(progress: number): {
@@ -66,10 +44,9 @@ export function getStageFromProgress(progress: number): {
   stageProgress: number;
 } {
   const clamped = Math.max(0, Math.min(1, progress));
-  if (clamped < 0.25) return { stageIndex: 0, stageProgress: clamped / 0.25 };
-  if (clamped < 0.5)  return { stageIndex: 1, stageProgress: (clamped - 0.25) / 0.25 };
-  if (clamped < 0.75) return { stageIndex: 2, stageProgress: (clamped - 0.5) / 0.25 };
-  return { stageIndex: 3, stageProgress: (clamped - 0.75) / 0.25 };
+  const stageIndex = Math.min(STAGE_METADATA.length - 1, Math.floor(clamped * STAGE_METADATA.length));
+  const [start, end] = STAGE_METADATA[stageIndex].range;
+  return { stageIndex, stageProgress: (clamped - start) / (end - start) };
 }
 
 function formatCoords(progress: number, mouseX: number, mouseY: number) {
@@ -95,6 +72,7 @@ export function useScrollTimeline(containerRef: React.RefObject<HTMLElement | nu
   const [uiMetrics, setUiMetrics] = useState<UIMetrics>({
     progress: 0,
     percent: 0,
+    velocity: 0,
     stageIndex: 0,
     stageProgress: 0,
     stageLabel: STAGE_METADATA[0].label,
@@ -133,6 +111,7 @@ export function useScrollTimeline(containerRef: React.RefObject<HTMLElement | nu
         setUiMetrics({
           progress,
           percent: Math.round(progress * 100),
+          velocity,
           stageIndex,
           stageProgress,
           stageLabel: meta.label,
@@ -195,7 +174,7 @@ export function useScrollTimeline(containerRef: React.RefObject<HTMLElement | nu
       const lenis = lenisRef.current;
       if (!container || !lenis) return;
 
-      const stageTargets = [0, 0.34, 0.62, 0.94];
+      const stageTargets = [0, 0.2, 0.4, 0.6, 0.8];
       const clampedIndex = Math.max(0, Math.min(3, stageIndex));
       const maxScroll = Math.max(1, container.scrollHeight - window.innerHeight);
       const targetY = stageTargets[clampedIndex] * maxScroll;
