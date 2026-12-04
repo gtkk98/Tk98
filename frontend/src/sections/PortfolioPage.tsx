@@ -10,9 +10,19 @@ import { useScrollTimeline } from '../hooks/useScrollTimeline';
 export function PortfolioPage() {
   const containerRef = useRef<HTMLDivElement>(null);
   const { isDarkMode, toggleDarkMode } = useDarkMode();
-  const { uiMetrics, scrollToStage } = useScrollTimeline(
+  const { uiMetrics, scrollToStage, scrollToProgress } = useScrollTimeline(
     containerRef as React.RefObject<HTMLElement | null>
   );
+
+  const scrollToAchievements = () => {
+    const container = containerRef.current;
+    const target = document.getElementById('achievements');
+    if (!container || !target) return;
+
+    const maxScroll = Math.max(1, container.scrollHeight - window.innerHeight);
+    const targetPosition = target.getBoundingClientRect().top + window.scrollY - 110;
+    scrollToProgress(targetPosition / maxScroll);
+  };
 
   return (
     <div
@@ -36,6 +46,7 @@ export function PortfolioPage() {
         onNavigate={scrollToStage}
         isDarkMode={isDarkMode}
         onToggleTheme={toggleDarkMode}
+        onNavigateAchievements={scrollToAchievements}
       />
 
       <EdgeMetrics

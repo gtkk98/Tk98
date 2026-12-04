@@ -1,0 +1,28 @@
+export interface Achievement {
+  title: string;
+  provider: string;
+  completed: string;
+  credentialUrl?: string;
+}
+
+// Add completed courses and certifications here; leave the list empty until ready.
+export const achievements: Achievement[] = [
+  {
+    title: 'CI/CD Pipelines',
+    provider: 'DevOpsPath',
+    completed: '2026',
+    credentialUrl: 'https://devopspath.io/profile'
+  },
+  {
+    title: 'CI/CD Pipelines',
+    provider: 'DevOpsPath',
+    completed: '2026',
+    credentialUrl: 'https://devopspath.io/profile'
+  },
+  {
+    title: 'CI/CD Pipelines',
+    provider: 'DevOpsPath',
+    completed: '2026',
+    credentialUrl: 'https://devopspath.io/profile'
+  },
+];
