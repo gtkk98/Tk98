@@ -7,13 +7,13 @@ interface StudioNavProps {
   onNavigateAchievements: () => void;
 }
 
-const NAV_LINKS = [
-  { label: 'Work', stage: 3 },
+const NAV_LINKS: { label: string; stage: number; desktopOnly?: boolean }[] = [
+  { label: 'Work', stage: 4 },
   { label: 'Stack', stage: 1 },
-  { label: 'About', stage: 2 },
+  { label: 'About', stage: 3 },
   { label: 'Achievements', stage: 2, desktopOnly: true },
-  { label: 'Contact', stage: 3 },
-] as const;
+  { label: 'Contact', stage: 4 },
+];
 
 export function StudioNav({ stageIndex, stageLabel, onNavigate, isDarkMode, onToggleTheme, onNavigateAchievements }: StudioNavProps) {
   return (
@@ -40,7 +40,7 @@ export function StudioNav({ stageIndex, stageLabel, onNavigate, isDarkMode, onTo
           {stageLabel}
         </span>
         <div className="flex gap-[5px] ml-2">
-          {[0, 1, 2, 3].map((i) => (
+          {[0, 1, 2, 3, 4].map((i) => (
             <button
               key={i}
               onClick={() => onNavigate(i)}
@@ -57,7 +57,7 @@ export function StudioNav({ stageIndex, stageLabel, onNavigate, isDarkMode, onTo
 
       {/* Nav links */}
       <div className="flex items-center gap-3 sm:gap-5 md:gap-8">
-        {NAV_LINKS.map(({ label, stage, desktopOnly }) => (
+        {NAV_LINKS.map(({ label, stage, desktopOnly = false }) => (
           <button
             key={label}
             onClick={() => label === 'Achievements' ? onNavigateAchievements() : onNavigate(stage)}

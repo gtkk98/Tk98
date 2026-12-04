@@ -1,3 +1,4 @@
+import { motion } from 'motion/react';
 interface EdgeMetricsProps {
   percent: number;
   stageIndex: number;
@@ -49,6 +50,28 @@ export function EdgeMetrics({ percent, stageIndex, stageProgress, coords, morphS
             opacity: 0.72 + stageProgress * 0.28,
           }}
         />
+      </div>
+
+      {/* Active section labels */}
+      <div
+        className="section-label-rail fixed left-[34px] top-1/2 z-40 hidden -translate-y-1/2 flex-col gap-3 pointer-events-none xl:flex"
+        aria-hidden="true"
+      >
+        {['01/HERO', '02/STACK', '03/ACHV', '04/ABOUT', '05/WORK'].map((label, index) => (
+          <motion.span
+            key={label}
+            className="font-micro whitespace-nowrap"
+            animate={{
+              opacity: index === stageIndex ? 1 : 0.32,
+              x: index === stageIndex ? 3 : 0,
+              color: index === stageIndex ? '#FFB84D' : '#6E6D6D',
+            }}
+            transition={{ duration: 0.35, ease: 'easeOut' }}
+            style={{ fontSize: '8px', letterSpacing: '0.08em' }}
+          >
+            {label}
+          </motion.span>
+        ))}
       </div>
 
       {/* Right edge — coordinate readout + morph state */}

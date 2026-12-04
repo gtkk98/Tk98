@@ -2,9 +2,10 @@ import { useRef } from 'react';
 import { useDarkMode } from '../hooks/useDarkMode';
 import AIGreetingPopup from '../components/AIGreetingPopup';
 import { StudioNav } from '../components/StudioNav';
+import { CharacterShowcase } from '../components/CharacterShowcase';
 import { AnnouncementBar } from '../components/AnnouncementBar';
 import { EdgeMetrics } from '../components/EdgeMetrics';
-import { HeroSection, DispersionSection, FlowSection, ConvergenceSection } from '../sections/ScrollSections';
+import { HeroSection, DispersionSection, AchievementsSection, FlowSection, ConvergenceSection } from '../sections/ScrollSections';
 import { useScrollTimeline } from '../hooks/useScrollTimeline';
 
 export function PortfolioPage() {
@@ -29,7 +30,7 @@ export function PortfolioPage() {
       ref={containerRef}
       className="relative"
       style={{
-        minHeight: '450vh',          // 4-stage scroll: each stage ≈ 1 viewport
+        minHeight: '560vh',          // five viewport stages with spacing
         backgroundColor: 'var(--bg-studio)',
         color: 'var(--text-primary)',
       }}
@@ -57,28 +58,35 @@ export function PortfolioPage() {
         morphState={uiMetrics.morphState}
       />
 
+      <CharacterShowcase stageIndex={uiMetrics.stageIndex} scrollVelocity={uiMetrics.velocity} />
+
       {/* ── Scrollable editorial sections (z-index: 10) ── */}
       <main
         className="relative"
         style={{ zIndex: 10 }}
       >
-        {/* Stage 1: 0–25% — Hero Form */}
+        {/* Stage 1: hero */}
         <HeroSection />
 
         {/* Breathing spacer between sections */}
         <div style={{ height: '12vh' }} aria-hidden="true" />
 
-        {/* Stage 2: 25–50% — Particle Dispersion */}
+        {/* Stage 2: stack */}
         <DispersionSection />
 
         <div style={{ height: '12vh' }} aria-hidden="true" />
 
-        {/* Stage 3: 50–75% — Fiber Splines */}
+        {/* Stage 3: achievements after the stack */}
+        <AchievementsSection />
+
+        <div style={{ height: '12vh' }} aria-hidden="true" />
+
+        {/* Stage 4: about */}
         <FlowSection />
 
         <div style={{ height: '12vh' }} aria-hidden="true" />
 
-        {/* Stage 4: 75–100% — Coiled Torus / Contact */}
+        {/* Stage 4: about */}
         <ConvergenceSection />
 
         {/* Footer */}

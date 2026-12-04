@@ -1,75 +1,12 @@
-﻿import cyborgImage from '../assets/Cyberpunk Halo Samurai Warrior.png';
-import { EditorialBlock, EditorialHeadline, EditorialBody, MetricCallout } from '../components/EditorialBlock';
+﻿import { EditorialBlock, EditorialHeadline, EditorialBody, MetricCallout } from '../components/EditorialBlock';
 import { MagneticLink, TagChip } from '../components/MagneticLink';
 import { projects } from '../data/projects';
 import { achievements } from '../data/achievements';
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 
 const STACK_TAGS = ['Python', 'CI/CD', 'Google Cloud', 'Firebase', 'FastAPI', 'Docker', 'LlamaIndex', 'XGBoost', 'OpenAI', 'React', 'TypeScript', 'JAVA',];
 
-function CyborgCharacter({ pointerX, pointerY }: { pointerX: MotionValue<number>; pointerY: MotionValue<number> }) {
-  const reduceMotion = useReducedMotion();
-  const x = useSpring(useTransform(pointerX, [-1, 1], [-9, 9]), { stiffness: 70, damping: 22, mass: 0.5 });
-  const rotateY = useSpring(useTransform(pointerX, [-1, 1], [-2.4, 2.4]), { stiffness: 70, damping: 22, mass: 0.5 });
-  const rotateX = useSpring(useTransform(pointerY, [-1, 1], [1.8, -1.8]), { stiffness: 70, damping: 22, mass: 0.5 });
-  const particles = [
-    { left: '9%', top: '32%', delay: 0.2, distance: 15 },
-    { left: '88%', top: '24%', delay: 1.1, distance: 20 },
-    { left: '14%', top: '66%', delay: 2.2, distance: 12 },
-    { left: '83%', top: '73%', delay: 0.8, distance: 18 },
-    { left: '72%', top: '12%', delay: 1.7, distance: 13 },
-  ];
-
-  return (
-    <div className="hero-character-layer pointer-events-none absolute inset-0 z-0 overflow-visible">
-      <motion.div
-        className="cyborg-character"
-        style={{
-          x: reduceMotion ? 0 : x,
-          rotateX: reduceMotion ? 0 : rotateX,
-          rotateY: reduceMotion ? 0 : rotateY,
-          transformPerspective: 900,
-        }}
-        initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-        animate={reduceMotion ? undefined : { opacity: 1, y: [0, -7, 0], rotate: [0, 0.15, 0] }}
-        transition={reduceMotion ? undefined : {
-          opacity: { duration: 0.8, delay: 0.15, ease: 'easeOut' },
-          y: { duration: 8, repeat: Infinity, ease: 'easeInOut' },
-          rotate: { duration: 8, repeat: Infinity, ease: 'easeInOut' },
-        }}
-      >
-        <motion.span
-          aria-hidden="true"
-          className="hero-character-glow absolute left-1/2 top-[46%]"
-          animate={reduceMotion ? undefined : { opacity: [0.3, 0.48, 0.3], scale: [0.94, 1.06, 0.94] }}
-          transition={reduceMotion ? undefined : { duration: 7, repeat: Infinity, ease: 'easeInOut' }}
-        />
-        <img
-          src={cyborgImage}
-          alt="Illustrated cyberpunk samurai with silver armor, orange-lit details, and a glowing halo"
-          className="relative z-[1] block h-full w-full object-contain object-center"
-          draggable={false}
-          width={1024}
-          height={1536}
-          fetchPriority="high"
-          decoding="async"
-        />
-        {!reduceMotion && particles.map((particle, index) => (
-          <motion.span
-            key={index}
-            className="cyborg-particle"
-            aria-hidden="true"
-            style={{ left: particle.left, top: particle.top }}
-            animate={{ y: [0, -particle.distance, 0], opacity: [0.12, 0.72, 0.12], scale: [0.8, 1.2, 0.8] }}
-            transition={{ duration: 5.5 + index * 0.6, delay: particle.delay, repeat: Infinity, ease: 'easeInOut' }}
-          />
-        ))}
-      </motion.div>
-    </div>
-  );
-}
-
-type MotifType = 'dispersion' | 'flow' | 'convergence';
+type MotifType = 'dispersion' | 'flow' | 'convergence' | 'robotics';
 
 function AiWorkflowChart() {
   return (
@@ -254,6 +191,21 @@ function SectionMotif({ type }: { type: MotifType }) {
               <circle cx="280" cy="280" r="6" fill="#FFB84D" />
             </>
           )}
+          {type === 'robotics' && (
+            <>
+              <motion.circle cx="280" cy="274" r="202" stroke="#FF8A00" strokeOpacity=".22" strokeWidth="1" strokeDasharray="3 12" style={{ transformOrigin: '280px 274px' }} animate={reduceMotion ? undefined : { rotate: 360 }} transition={reduceMotion ? undefined : { duration: 54, repeat: Infinity, ease: 'linear' }} />
+              <motion.ellipse cx="280" cy="274" rx="150" ry="183" stroke="#FFB84D" strokeOpacity=".18" strokeWidth="1.2" strokeDasharray="22 14" style={{ transformOrigin: '280px 274px' }} animate={reduceMotion ? undefined : { rotate: -360 }} transition={reduceMotion ? undefined : { duration: 72, repeat: Infinity, ease: 'linear' }} />
+              <path d="M199 224c0-45 36-81 81-81s81 36 81 81v48c0 45-36 81-81 81s-81-36-81-81v-48Z" stroke="#FFB84D" strokeOpacity=".6" strokeWidth="2" />
+              <path d="M226 236c0-21 17-38 38-38h32c21 0 38 17 38 38v23c0 21-17 38-38 38h-32c-21 0-38-17-38-38v-23Z" stroke="#FF8A00" strokeOpacity=".5" strokeWidth="1.5" />
+              <motion.rect x="245" y="244" width="24" height="8" rx="4" fill="#FFB84D" animate={reduceMotion ? undefined : { opacity: [0.4, 1, 0.4], scaleX: [0.78, 1, 0.78] }} transition={reduceMotion ? undefined : { duration: 2.6, repeat: Infinity, ease: 'easeInOut' }} />
+              <motion.rect x="291" y="244" width="24" height="8" rx="4" fill="#FFB84D" animate={reduceMotion ? undefined : { opacity: [1, 0.4, 1], scaleX: [1, 0.78, 1] }} transition={reduceMotion ? undefined : { duration: 2.6, repeat: Infinity, ease: 'easeInOut' }} />
+              <path d="M257 281h46m-23 73v30m-48 19c13-20 28-30 48-30s35 10 48 30m-118-6h140" stroke="#FF8A00" strokeOpacity=".38" strokeWidth="1.5" strokeLinecap="round" />
+              {[{x:142,y:202},{x:418,y:202},{x:145,y:354},{x:415,y:354}].map((node,index) => (
+                <motion.circle key={index} cx={node.x} cy={node.y} r="4" fill="#FFB84D" animate={reduceMotion ? undefined : { opacity: [0.22, 0.9, 0.22], scale: [0.8, 1.2, 0.8] }} transition={reduceMotion ? undefined : { duration: 2.8, delay: index * 0.3, repeat: Infinity, ease: 'easeInOut' }} />
+              ))}
+              <path d="M154 203h28m196 0h28M156 355h28m192 0h28" stroke="#FF8A00" strokeOpacity=".32" strokeWidth="1" strokeDasharray="3 5" />
+            </>
+          )}
           <defs>
             <filter id={`motif-glow-${type}`} x="-300%" y="-300%" width="700%" height="700%">
               <feGaussianBlur stdDeviation="5" result="blur" />
@@ -268,29 +220,12 @@ function SectionMotif({ type }: { type: MotifType }) {
 
 /** Stage 1 — Hero Form (0–25% scroll) */
 export function HeroSection() {
-  const pointerX = useMotionValue(0);
-  const pointerY = useMotionValue(0);
-  const reduceMotion = useReducedMotion();
-
   return (
     <section
       id="stage-1"
       className="hero-stage relative min-h-screen flex flex-col justify-center pl-14 md:pl-20 lg:pl-[7vw] pr-8 lg:pr-[3vw]"
       style={{ paddingTop: '56px' }}
-      onPointerLeave={(event) => {
-        if (event.pointerType !== 'touch') {
-          pointerX.set(0);
-          pointerY.set(0);
-        }
-      }}
-      onPointerMove={(event) => {
-        if (reduceMotion || event.pointerType !== 'mouse') return;
-        const bounds = event.currentTarget.getBoundingClientRect();
-        pointerX.set(Math.max(-1, Math.min(1, ((event.clientX - bounds.left) / bounds.width - 0.5) * 2)));
-        pointerY.set(Math.max(-1, Math.min(1, ((event.clientY - bounds.top) / bounds.height - 0.5) * 2)));
-      }}
     >
-      <CyborgCharacter pointerX={pointerX} pointerY={pointerY} />
       <EditorialBlock stageCode="01 / FORM" className="hero-intro relative z-10 max-w-[640px] md:max-w-[44vw] xl:max-w-[600px]">
         {/* Pre-title label */}
         <div className="font-micro mb-6" style={{ fontSize: '11px', letterSpacing: '0.22em', color: '#6E6D6B' }}>
@@ -324,6 +259,12 @@ export function HeroSection() {
           </span>
         </div>
 
+        <div className="mb-6 flex flex-wrap gap-2" aria-label="Primary skills">
+          {['AI', 'ML', 'CI/CD', 'Python', 'Google Cloud', 'Docker'].map((skill) => (
+            <span key={skill} className="hero-badge font-micro">{skill}</span>
+          ))}
+        </div>
+
         <div className="mb-10 max-w-[380px]">
           <EditorialBody>
             Building intelligent, human-centred software at the intersection of machine learning,
@@ -332,13 +273,18 @@ export function HeroSection() {
         </div>
 
         {/* CTA */}
-        <div className="flex flex-col gap-5">
-          <MagneticLink href="#stage-4" label="View Featured Work" subLabel="4 AI-POWERED PROJECTS" />
-          <MagneticLink
-            href={`${import.meta.env.BASE_URL}Thilina_Kumarasiri_Resume.pdf`}
-            label="Download Résumé" 
-            subLabel="PDF — OUSL UNDERGRADUATE"
-          />
+        <div className="flex flex-wrap items-center gap-3">
+          <a href="#stage-5" className="hero-cta-primary">
+            View Featured Work <span aria-hidden="true">→</span>
+          </a>
+          <a href={`${import.meta.env.BASE_URL}Thilina_Kumarasiri_Resume.pdf`} className="hero-cta-secondary" download>
+            Download Résumé <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+
+        <div className="mt-5 flex items-center gap-5 font-micro text-[9px] tracking-[0.14em] text-[#B8B8B8]">
+          <a className="hero-social-link" href="https://github.com/gtkk98" target="_blank" rel="noreferrer">GITHUB ↗</a>
+          <a className="hero-social-link" href="https://linkedin.com" target="_blank" rel="noreferrer">LINKEDIN ↗</a>
         </div>
 
         {/* Scroll cue */}
@@ -367,7 +313,7 @@ export function DispersionSection() {
       className="relative min-h-screen flex flex-col justify-center pl-14 md:pl-20 lg:pl-28 pr-8"
     >
       <SectionMotif type="dispersion" />
-      <EditorialBlock stageCode="02 / DISPERSION" triggerStart="top 65%" triggerEnd="bottom 20%" className="relative z-10">
+      <EditorialBlock stageCode="02 / STACK" triggerStart="top 65%" triggerEnd="bottom 20%" className="relative z-10">
         <div style={{ maxWidth: '520px', fontSize: 'clamp(1.8rem, 4.5vw, 3.8rem)' }} className="mb-10">
           <EditorialHeadline>
             Turning complexity<br />into clarity.
@@ -394,15 +340,53 @@ export function DispersionSection() {
   );
 }
 
-/** Stage 3 — Fiber Optic Splines (50–75% scroll) */
+/** Stage 3: Achievements and completed learning */
+export function AchievementsSection() {
+  const uniqueAchievements = achievements.filter((achievement, index, list) =>
+    list.findIndex((item) => item.title === achievement.title && item.provider === achievement.provider && item.completed === achievement.completed) === index
+  );
+
+  return (
+    <section id="stage-3" className="relative min-h-screen flex flex-col justify-center pl-14 md:pl-20 lg:pl-28 pr-8">
+      <SectionMotif type="robotics" />
+      <EditorialBlock stageCode="03 / ACHIEVEMENTS" triggerStart="top 65%" triggerEnd="bottom 20%" className="relative z-10 w-full max-w-[900px]">
+        <div id="achievements" className="mb-8 max-w-[640px] scroll-mt-28">
+          <div className="font-micro mb-4 text-[9px] tracking-[0.18em] text-[#FF8A00]">COURSES / CREDENTIALS</div>
+          <h2 className="font-editorial text-3xl font-medium text-[#F5F5F0] sm:text-4xl">Achievements</h2>
+          <p className="mt-3 max-w-[540px] font-editorial text-sm leading-relaxed text-[#B8B8B8]">Completed courses and certifications that support my work across software engineering and AI.</p>
+        </div>
+        {uniqueAchievements.length > 0 ? (
+          <div className="grid max-w-[760px] grid-cols-1 gap-3 sm:grid-cols-2">
+            {uniqueAchievements.map((achievement) => (
+              <article key={`${achievement.provider}-${achievement.title}-${achievement.completed}`} className="achievement-item">
+                <div className="font-editorial font-medium text-[#F5F5F0]">{achievement.title}</div>
+                <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 font-micro text-[9px] tracking-[0.1em] text-[#B8B8B8]">
+                  <span>{achievement.provider}</span><span aria-hidden="true">|</span><span>{achievement.completed}</span>
+                </div>
+                {achievement.credentialUrl && <a className="mt-3 inline-block font-micro text-[9px] tracking-[0.12em] text-[#FF8A00] hover:text-[#FFB84D]" href={achievement.credentialUrl} target="_blank" rel="noreferrer">VIEW CREDENTIAL</a>}
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div className="achievement-empty max-w-[520px]">
+            <span aria-hidden="true" className="achievement-medal">+</span>
+            <p className="font-editorial text-sm leading-relaxed text-[#B8B8B8]">Completed courses and certifications will appear here.</p>
+          </div>
+        )}
+      </EditorialBlock>
+    </section>
+  );
+}
+
+/** Stage 4: Engineering philosophy and About */
 export function FlowSection() {
   return (
     <section
-      id="stage-3"
+      id="stage-4"
       className="relative min-h-screen flex flex-col justify-center pl-14 md:pl-20 lg:pl-28 pr-8"
     >
       <SectionMotif type="flow" />
-      <EditorialBlock stageCode="03 / FLOW" triggerStart="top 65%" triggerEnd="bottom 20%" className="relative z-10">
+      <EditorialBlock stageCode="04 / ABOUT" triggerStart="top 65%" triggerEnd="bottom 20%" className="relative z-10">
         <div className="font-micro mb-5" style={{ fontSize: '11px', letterSpacing: '0.2em', color: '#6E6D6B' }}>
           ENGINEERING PHILOSOPHY
         </div>
@@ -446,51 +430,20 @@ export function FlowSection() {
           ))}
         </div>
       </EditorialBlock>
-      <aside id="achievements" className="achievements-panel" aria-labelledby="achievements-title">
-        <div className="mb-5 flex items-start justify-between gap-4">
-          <div>
-            <div className="font-micro mb-2 text-[9px] tracking-[0.18em] text-[#FF8A00]">COURSES / CREDENTIALS</div>
-            <h2 id="achievements-title" className="font-editorial text-2xl font-medium text-[#F5F5F0]">Achievements</h2>
-          </div>
-          <span className="achievement-count font-micro mt-1 rounded-full px-2.5 py-1 text-[9px] text-[#B8B8B8]">{String(achievements.length).padStart(2, '0')}</span>
-        </div>
 
-        {achievements.length > 0 ? (
-          <div className="flex flex-col gap-3">
-            {achievements.map((achievement) => (
-              <article key={`${achievement.provider}-${achievement.title}`} className="achievement-item">
-                <div className="font-editorial font-medium text-[#F5F5F0]">{achievement.title}</div>
-                <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 font-micro text-[9px] tracking-[0.1em] text-[#B8B8B8]">
-                  <span>{achievement.provider}</span><span aria-hidden="true">·</span><span>{achievement.completed}</span>
-                </div>
-                {achievement.credentialUrl && (
-                  <a className="mt-2 inline-block font-micro text-[9px] tracking-[0.12em] text-[#FF8A00] hover:text-[#FFB84D]" href={achievement.credentialUrl} target="_blank" rel="noreferrer">
-                    VIEW CREDENTIAL ↗
-                  </a>
-                )}
-              </article>
-            ))}
-          </div>
-        ) : (
-          <div className="achievement-empty">
-            <span aria-hidden="true" className="achievement-medal">✳</span>
-            <p className="font-editorial text-sm leading-relaxed text-[#B8B8B8]">Completed courses and certifications will appear here.</p>
-          </div>
-        )}
-      </aside>
     </section>
   );
 }
 
-/** Stage 4 — Coiled Torus / Contact (75–100% scroll) */
+/** Stage 5: Featured projects and contact */
 export function ConvergenceSection() {
   return (
     <section
-      id="stage-4"
+      id="stage-5"
       className="relative min-h-screen flex flex-col justify-center pl-14 md:pl-20 lg:pl-28 pr-8"
     >
       <SectionMotif type="convergence" />
-      <EditorialBlock stageCode="04 / CONVERGENCE" triggerStart="top 65%" triggerEnd="bottom 20%" className="relative z-10">
+      <EditorialBlock stageCode="05 / PROJECTS" triggerStart="top 65%" triggerEnd="bottom 20%" className="relative z-10">
         <div className="font-micro mb-5" style={{ fontSize: '11px', letterSpacing: '0.2em', color: '#6E6D6B' }}>
           FEATURED PROJECTS
         </div>
