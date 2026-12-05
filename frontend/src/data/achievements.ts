@@ -14,10 +14,10 @@ export const achievements: Achievement[] = [
     credentialUrl: 'https://devopspath.io/profile'
   },
   {
-    title: 'CI/CD Pipelines',
-    provider: 'DevOpsPath',
+    title: 'Machine Learning for Everybody – Full Course',
+    provider: 'freecodecamp.org - Kylie Ying',
     completed: '2026',
-    credentialUrl: 'https://devopspath.io/profile'
+    credentialUrl: 'https://www.freecodecamp.org/tk_98'
   },
   {
     title: 'CI/CD Pipelines',
