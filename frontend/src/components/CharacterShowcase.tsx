@@ -1,4 +1,3 @@
-import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion, type Variants } from 'motion/react';
 import kitsune from '../assets/Cyberpunk Halo Samurai Warrior.png';
 import oniSamurai from '../assets/Cyberpunk Oni Samurai Warrior with sword.png';
@@ -64,64 +63,7 @@ const characterVariants: Variants = {
 
 export function CharacterShowcase({ stageIndex, scrollVelocity }: { stageIndex: number; scrollVelocity: number }) {
   const reduceMotion = useReducedMotion() ?? false;
-  const containerRef = useRef<HTMLDivElement>(null);
-  const previousStage = useRef(stageIndex);
-  const direction = stageIndex >= previousStage.current ? 1 : -1;
-  previousStage.current = stageIndex;
-
-  const [isInteracting, setIsInteracting] = useState(false);
-  const [pointerSpot, setPointerSpot] = useState({ x: 50, y: 45 });
-
-  useEffect(() => {
-    let touchTimeout = 0;
-
-    const updateFromCoords = (clientX: number, clientY: number, isTouch = false) => {
-      const el = containerRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      // Focus on the central 72% horizontal silhouette zone so edge text doesn't falsely trigger
-      const padX = rect.width * 0.14;
-      const inside =
-        clientX >= rect.left + padX &&
-        clientX <= rect.right - padX &&
-        clientY >= rect.top &&
-        clientY <= rect.bottom;
-
-      if (inside) {
-        const px = ((clientX - rect.left) / Math.max(1, rect.width)) * 100;
-        const py = ((clientY - rect.top) / Math.max(1, rect.height)) * 100;
-        setPointerSpot({ x: px, y: py });
-        setIsInteracting(true);
-        if (isTouch) {
-          window.clearTimeout(touchTimeout);
-          touchTimeout = window.setTimeout(() => setIsInteracting(false), 1100);
-        }
-      } else if (!isTouch) {
-        setIsInteracting(false);
-      }
-    };
-
-    const handlePointerMove = (e: PointerEvent) => {
-      updateFromCoords(e.clientX, e.clientY, e.pointerType === 'touch');
-    };
-
-    const handlePointerDown = (e: PointerEvent) => {
-      updateFromCoords(e.clientX, e.clientY, e.pointerType === 'touch');
-    };
-
-    const handlePointerLeave = () => setIsInteracting(false);
-
-    window.addEventListener('pointermove', handlePointerMove, { passive: true });
-    window.addEventListener('pointerdown', handlePointerDown, { passive: true });
-    document.addEventListener('pointerleave', handlePointerLeave);
-
-    return () => {
-      window.clearTimeout(touchTimeout);
-      window.removeEventListener('pointermove', handlePointerMove);
-      window.removeEventListener('pointerdown', handlePointerDown);
-      document.removeEventListener('pointerleave', handlePointerLeave);
-    };
-  }, []);
+  const direction = scrollVelocity < 0 ? -1 : 1;
 
   const characterIndex = Math.max(0, Math.min(characters.length - 1, stageIndex));
   const character = characters[characterIndex];
@@ -130,40 +72,13 @@ export function CharacterShowcase({ stageIndex, scrollVelocity }: { stageIndex: 
   const duration = 0.72 - speed * 0.28;
 
   return (
-    <div
-      ref={containerRef}
-      className={`character-showcase ${isInteracting ? 'is-glowing' : ''}`}
-      aria-label={character.alt}
-      role="img"
-    >
+    <div className="character-showcase" aria-label={character.alt} role="img">
       {/* Ambient core glow */}
       <motion.div
         aria-hidden="true"
         className="character-showcase-glow"
-        animate={
-          reduceMotion
-            ? { opacity: isInteracting ? 0.5 : 0.3 }
-            : isInteracting
-              ? { opacity: 0.62, scale: 1.08 }
-              : { opacity: [0.22, 0.42, 0.22], scale: [0.96, 1.05, 0.96] }
-        }
-        transition={
-          isInteracting
-            ? { duration: 0.35, ease: 'easeOut' }
-            : reduceMotion
-              ? undefined
-              : { duration: 7.5, repeat: Infinity, ease: 'easeInOut' }
-        }
-      />
-
-      {/* Cursor / touch reactive spotlight aura */}
-      <div
-        aria-hidden="true"
-        className="character-showcase-spotlight"
-        style={{
-          opacity: isInteracting ? 1 : 0,
-          background: `radial-gradient(circle 220px at ${pointerSpot.x}% ${pointerSpot.y}%, rgba(255, 184, 77, 0.34) 0%, rgba(255, 138, 0, 0.16) 42%, transparent 74%)`,
-        }}
+        animate={reduceMotion ? { opacity: 0.3 } : { opacity: [0.22, 0.42, 0.22], scale: [0.96, 1.05, 0.96] }}
+        transition={reduceMotion ? undefined : { duration: 7.5, repeat: Infinity, ease: 'easeInOut' }}
       />
 
       {/* Clean glowing orbital rings & animated framing lines behind character */}
@@ -194,8 +109,8 @@ export function CharacterShowcase({ stageIndex, scrollVelocity }: { stageIndex: 
           cy="340"
           r="218"
           stroke="#FF8A00"
-          strokeOpacity={isInteracting ? 0.55 : 0.28}
-          strokeWidth={isInteracting ? 1.6 : 1.2}
+          strokeOpacity="0.28"
+          strokeWidth="1.2"
           strokeDasharray="110 38 18 38"
           filter="url(#char-line-glow)"
           style={{ transformOrigin: '300px 340px' }}
@@ -209,7 +124,7 @@ export function CharacterShowcase({ stageIndex, scrollVelocity }: { stageIndex: 
           cy="340"
           r="174"
           stroke="#FFB84D"
-          strokeOpacity={isInteracting ? 0.42 : 0.2}
+          strokeOpacity="0.2"
           strokeWidth="1"
           strokeDasharray="4 14"
           style={{ transformOrigin: '300px 340px' }}
@@ -241,11 +156,11 @@ export function CharacterShowcase({ stageIndex, scrollVelocity }: { stageIndex: 
         />
 
         {/* Subtle corner framing ticks */}
-        <path d="M108 148h26M108 148v26" stroke="#FFB84D" strokeOpacity={isInteracting ? 0.65 : 0.35} strokeWidth="1.2" strokeLinecap="round" />
-        <path d="M492 148h-26M492 148v26" stroke="#FFB84D" strokeOpacity={isInteracting ? 0.65 : 0.35} strokeWidth="1.2" strokeLinecap="round" />
+        <path d="M108 148h26M108 148v26" stroke="#FFB84D" strokeOpacity="0.35" strokeWidth="1.2" strokeLinecap="round" />
+        <path d="M492 148h-26M492 148v26" stroke="#FFB84D" strokeOpacity="0.35" strokeWidth="1.2" strokeLinecap="round" />
       </svg>
 
-      {/* Character image with smooth entrance & cursor/touch glow */}
+      {/* Character image with smooth entrance */}
       <AnimatePresence initial={false} mode="sync" custom={transitionContext}>
         <motion.img
           key={characterIndex}
