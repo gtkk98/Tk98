@@ -240,25 +240,7 @@ html.light-theme .github-contributions {
   object-fit: contain;
   object-position: center;
   filter: drop-shadow(0 0 26px rgba(255, 138, 0, 0.14)) drop-shadow(0 20px 44px rgba(0, 0, 0, 0.26));
-  transition: filter 320ms ease, transform 320ms ease;
   will-change: transform, opacity, filter;
-}
-
-.character-showcase.is-glowing .character-showcase-image {
-  filter: drop-shadow(0 0 38px rgba(255, 138, 0, 0.45)) drop-shadow(0 0 14px rgba(255, 184, 77, 0.35)) drop-shadow(0 20px 44px rgba(0, 0, 0, 0.28)) brightness(1.06);
-  transform: scale(1.015);
-}
-
-.character-showcase-spotlight {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  transition: opacity 280ms ease;
-  mix-blend-mode: screen;
-}
-
-html.light-theme .character-showcase-spotlight {
-  mix-blend-mode: normal;
 }
 
 .character-showcase-lines {
