@@ -1,4 +1,3 @@
-import { useRef } from 'react';
 import { AnimatePresence, motion, useReducedMotion, type Variants } from 'motion/react';
 import kitsune from '../assets/Cyberpunk Halo Samurai Warrior.png';
 import oniSamurai from '../assets/Cyberpunk Oni Samurai Warrior with sword.png';
@@ -64,9 +63,7 @@ const characterVariants: Variants = {
 
 export function CharacterShowcase({ stageIndex, scrollVelocity }: { stageIndex: number; scrollVelocity: number }) {
   const reduceMotion = useReducedMotion() ?? false;
-  const previousStage = useRef(stageIndex);
-  const direction = stageIndex >= previousStage.current ? 1 : -1;
-  previousStage.current = stageIndex;
+  const direction = scrollVelocity < 0 ? -1 : 1;
 
   const characterIndex = Math.max(0, Math.min(characters.length - 1, stageIndex));
   const character = characters[characterIndex];
