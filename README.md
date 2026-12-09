@@ -7,7 +7,7 @@ A modern, responsive personal portfolio featuring section-specific animations an
 ## 🚀 Key Features
 
 * **Animated welcome popup:** A motion-enabled robot greets visitors and shows an online status.
-* **Editorial portfolio:** Four scroll-linked sections with matching animated visual themes.
+* **Editorial portfolio:** Five scroll-linked sections with matching animated visual themes.
 * **Responsive UI:** Built with React, Tailwind CSS, and Motion.
 * **Contact backend:** FastAPI sends contact form messages through Resend.
 
