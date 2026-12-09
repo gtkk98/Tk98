@@ -5,6 +5,9 @@ interface StudioNavProps {
   isDarkMode: boolean;
   onToggleTheme: () => void;
   onNavigateAchievements: () => void;
+  isDecember?: boolean;
+  snowEnabled?: boolean;
+  onToggleSnow?: () => void;
 }
 
 const NAV_LINKS: { label: string; stage: number; desktopOnly?: boolean }[] = [
@@ -15,7 +18,19 @@ const NAV_LINKS: { label: string; stage: number; desktopOnly?: boolean }[] = [
   { label: 'Contact', stage: 4 },
 ];
 
-export function StudioNav({ stageIndex, stageLabel, onNavigate, isDarkMode, onToggleTheme, onNavigateAchievements }: StudioNavProps) {
+const FESTIVE_LIGHT_COLORS = ['#FFB84D', '#34D399', '#F87171', '#FFB84D', '#F5F5F0', '#34D399'] as const;
+
+export function StudioNav({
+  stageIndex,
+  stageLabel,
+  onNavigate,
+  isDarkMode,
+  onToggleTheme,
+  onNavigateAchievements,
+  isDecember = false,
+  snowEnabled = false,
+  onToggleSnow,
+}: StudioNavProps) {
   return (
     <nav
       className="fixed top-[34px] left-0 right-0 z-50 flex items-center justify-between px-7 md:px-12 h-[56px]"
@@ -67,6 +82,25 @@ export function StudioNav({ stageIndex, stageLabel, onNavigate, isDarkMode, onTo
             {label}
           </button>
         ))}
+        {isDecember && onToggleSnow && (
+          <button
+            type="button"
+            onClick={onToggleSnow}
+            aria-label={snowEnabled ? 'Pause holiday snow' : 'Enable holiday snow'}
+            aria-pressed={snowEnabled}
+            title={snowEnabled ? 'Holiday snow: On' : 'Holiday snow: Off'}
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-current/15 transition-colors cursor-pointer"
+            style={{
+              color: snowEnabled ? '#FFB84D' : '#B8B8B8',
+              borderColor: snowEnabled ? 'rgba(255, 138, 0, 0.38)' : undefined,
+              backgroundColor: snowEnabled ? 'rgba(255, 138, 0, 0.09)' : undefined,
+            }}
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6">
+              <path strokeLinecap="round" d="M12 2v20M3.34 7l17.32 10M20.66 7 3.34 17M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5M4.5 10.5 7 9.5 6 7M19.5 13.5 17 14.5l1 2.5M6 17l1-2.5-2.5-1M18 7l-1 2.5 2.5 1" />
+            </svg>
+          </button>
+        )}
         <button
           type="button"
           onClick={onToggleTheme}
@@ -85,6 +119,29 @@ export function StudioNav({ stageIndex, stageLabel, onNavigate, isDarkMode, onTo
           )}
         </button>
       </div>
+
+      {/* Subtle December festive light strand along nav bottom edge */}
+      {isDecember && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 -bottom-[2px] flex justify-around px-8"
+        >
+          {Array.from({ length: 18 }).map((_, idx) => {
+            const color = FESTIVE_LIGHT_COLORS[idx % FESTIVE_LIGHT_COLORS.length];
+            return (
+              <span
+                key={idx}
+                className="festive-bulb"
+                style={{
+                  backgroundColor: color,
+                  boxShadow: `0 0 7px 1px ${color}`,
+                  animationDelay: `${(idx * 0.37) % 2.4}s`,
+                }}
+              />
+            );
+          })}
+        </div>
+      )}
     </nav>
   );
 }

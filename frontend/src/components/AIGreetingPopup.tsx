@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { FaTimes } from 'react-icons/fa';
+import { isDecemberSeason } from '../utils/season';
 
-function GreetingRobot({ reduceMotion }: { reduceMotion: boolean }) {
+function GreetingRobot({ reduceMotion, isDecember }: { reduceMotion: boolean; isDecember: boolean }) {
   return (
     <motion.svg
       viewBox="0 0 72 72"
@@ -12,12 +13,22 @@ function GreetingRobot({ reduceMotion }: { reduceMotion: boolean }) {
       animate={reduceMotion ? undefined : { y: [0, -3, 0], rotate: [0, 2, 0] }}
       transition={reduceMotion ? undefined : { duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
     >
-      <path d="M36 12V7" stroke="#FFB84D" strokeWidth="3" strokeLinecap="round" />
-      <motion.circle
-        cx="36" cy="6" r="3.5" fill="#FF8A00"
-        animate={reduceMotion ? undefined : { opacity: [.5, 1, .5], scale: [1, 1.25, 1] }}
-        transition={reduceMotion ? undefined : { duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-      />
+      {isDecember ? (
+        <g>
+          <path d="M21 17c3-9 13-13 24-9 4 1.4 7 4.2 8 7.8L21 17Z" fill="#B91C1C" stroke="#FFB84D" strokeWidth="1.4" strokeLinejoin="round" />
+          <rect x="19" y="15" width="34" height="5" rx="2.5" fill="#F5F5F0" />
+          <circle cx="53.5" cy="14.5" r="3.2" fill="#F5F5F0" />
+        </g>
+      ) : (
+        <>
+          <path d="M36 12V7" stroke="#FFB84D" strokeWidth="3" strokeLinecap="round" />
+          <motion.circle
+            cx="36" cy="6" r="3.5" fill="#FF8A00"
+            animate={reduceMotion ? undefined : { opacity: [.5, 1, .5], scale: [1, 1.25, 1] }}
+            transition={reduceMotion ? undefined : { duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+          />
+        </>
+      )}
       <path d="M17 25c0-6.1 4.9-11 11-11h16c6.1 0 11 4.9 11 11v22c0 6.1-4.9 11-11 11H28c-6.1 0-11-4.9-11-11V25Z" fill="#151519" stroke="#FF8A00" strokeWidth="2.5" />
       <path d="M17 31h-5v12h5m38-12h5v12h-5" stroke="#FFB84D" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
       <rect x="23" y="27" width="26" height="18" rx="7" fill="#0A0A0C" stroke="#FFB84D" strokeOpacity=".38" />
@@ -39,7 +50,7 @@ function GreetingRobot({ reduceMotion }: { reduceMotion: boolean }) {
   );
 }
 
-export default function AIGreetingPopup() {
+export default function AIGreetingPopup({ isDecember = isDecemberSeason() }: { isDecember?: boolean }) {
   const [isOpen, setIsOpen] = useState(true);
   const reduceMotion = useReducedMotion() ?? false;
 
@@ -58,7 +69,7 @@ export default function AIGreetingPopup() {
           >
             <div className="flex items-start gap-3">
               <div className="mt-0.5 rounded-xl border border-[#FF8A00]/20 bg-[#FF8A00]/10 p-1.5">
-                <GreetingRobot reduceMotion={reduceMotion} />
+                <GreetingRobot reduceMotion={reduceMotion} isDecember={isDecember} />
               </div>
               <div className="min-w-0 flex-1 pt-1">
                 <div className="mb-2 flex items-center gap-2">
@@ -73,7 +84,9 @@ export default function AIGreetingPopup() {
                   </span>
                 </div>
                 <p className="text-[13px] leading-relaxed text-white/75">
-                  Hey, welcome! Explore Thilina’s projects, skills, and experience. Enjoy your visit.
+                  {isDecember
+                    ? 'Season’s greetings! Welcome — explore Thilina’s projects, skills, and experience. Happy Holidays!'
+                    : 'Hey, welcome! Explore Thilina’s projects, skills, and experience. Enjoy your visit.'}
                 </p>
               </div>
               <button
@@ -98,7 +111,7 @@ export default function AIGreetingPopup() {
             onClick={() => setIsOpen(true)}
             className="fixed bottom-5 right-5 z-[60] flex h-16 w-16 items-center justify-center rounded-2xl border border-[#FF8A00]/35 bg-[#101014]/95 text-[#FFB84D] shadow-xl shadow-black/40 backdrop-blur-xl sm:bottom-7 sm:right-7"
           >
-            <GreetingRobot reduceMotion={reduceMotion} />
+            <GreetingRobot reduceMotion={reduceMotion} isDecember={isDecember} />
           </motion.button>
         )}
       </AnimatePresence>

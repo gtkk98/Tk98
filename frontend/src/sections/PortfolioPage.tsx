@@ -1,16 +1,39 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { useDarkMode } from '../hooks/useDarkMode';
 import AIGreetingPopup from '../components/AIGreetingPopup';
+import { ChristmasSnow } from '../components/ChristmasSnow';
 import { StudioNav } from '../components/StudioNav';
-import { CharacterShowcase } from '../components/CharacterShowcase';
 import { AnnouncementBar } from '../components/AnnouncementBar';
+import { CharacterShowcase } from '../components/CharacterShowcase';
 import { EdgeMetrics } from '../components/EdgeMetrics';
 import { HeroSection, DispersionSection, AchievementsSection, FlowSection, ConvergenceSection } from '../sections/ScrollSections';
 import { useScrollTimeline } from '../hooks/useScrollTimeline';
+import { isDecemberSeason } from '../utils/season';
 
 export function PortfolioPage() {
   const containerRef = useRef<HTMLDivElement>(null);
   const { isDarkMode, toggleDarkMode } = useDarkMode();
+  const isDecember = isDecemberSeason();
+  const [snowEnabled, setSnowEnabled] = useState<boolean>(() => {
+    if (!isDecember) return false;
+    try {
+      return window.localStorage.getItem('tk98-holiday-snow') !== 'off';
+    } catch {
+      return true;
+    }
+  });
+
+  const toggleSnow = () => {
+    setSnowEnabled((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem('tk98-holiday-snow', next ? 'on' : 'off');
+      } catch {
+        // Ignore storage errors in restricted contexts.
+      }
+      return next;
+    });
+  };
   const { uiMetrics, scrollToStage, scrollToProgress } = useScrollTimeline(
     containerRef as React.RefObject<HTMLElement | null>
   );
@@ -36,8 +59,9 @@ export function PortfolioPage() {
       }}
     >
       <div className="ambient-background" aria-hidden="true" />
+      <ChristmasSnow enabled={isDecember && snowEnabled} isDarkMode={isDarkMode} />
       {/* Welcome popup */}
-      <AIGreetingPopup />
+      <AIGreetingPopup isDecember={isDecember} />
 
       {/* ── Fixed UI chrome (z-index: 40–50) ── */}
       <AnnouncementBar />
@@ -48,6 +72,9 @@ export function PortfolioPage() {
         isDarkMode={isDarkMode}
         onToggleTheme={toggleDarkMode}
         onNavigateAchievements={scrollToAchievements}
+        isDecember={isDecember}
+        snowEnabled={snowEnabled}
+        onToggleSnow={toggleSnow}
       />
 
       <EdgeMetrics

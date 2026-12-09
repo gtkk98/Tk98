@@ -1,4 +1,4 @@
-﻿import { EditorialBlock, EditorialHeadline, EditorialBody, MetricCallout } from '../components/EditorialBlock';
+import { EditorialBlock, EditorialHeadline, EditorialBody, MetricCallout } from '../components/EditorialBlock';
 import { MagneticLink, TagChip } from '../components/MagneticLink';
 import { projects } from '../data/projects';
 import { achievements } from '../data/achievements';
@@ -220,6 +220,12 @@ function SectionMotif({ type }: { type: MotifType }) {
 
 /** Stage 1 — Hero Form (0–25% scroll) */
 export function HeroSection() {
+  const reduceMotion = useReducedMotion() ?? false;
+  const lineTransition = (delay: number) =>
+    reduceMotion
+      ? { duration: 0.01 }
+      : { duration: 0.72, delay, ease: [0.22, 1, 0.36, 1] as const };
+
   return (
     <section
       id="stage-1"
@@ -238,10 +244,54 @@ export function HeroSection() {
           style={{ fontSize: 'clamp(1.65rem, 3.2vw, 3.1rem)', lineHeight: 1.08 }}
         >
           <EditorialHeadline accent>
-            Software Engineering<br />
-            (Hons) Undergraduate<br />
-            <span style={{ color: '#FF8A00', WebkitTextFillColor: '#FF8A00' }}>
-              &amp; AI/ML Engineer.
+            <span className="block overflow-hidden pb-[0.04em]">
+              <motion.span
+                className="block"
+                initial={reduceMotion ? false : { y: '108%', opacity: 0 }}
+                animate={{ y: '0%', opacity: 1 }}
+                transition={lineTransition(0.06)}
+              >
+                Software Engineering
+              </motion.span>
+            </span>
+            <span className="block overflow-hidden pb-[0.04em]">
+              <motion.span
+                className="block"
+                initial={reduceMotion ? false : { y: '108%', opacity: 0 }}
+                animate={{ y: '0%', opacity: 1 }}
+                transition={lineTransition(0.16)}
+              >
+                (Hons) Undergraduate
+              </motion.span>
+            </span>
+            <span className="relative block overflow-hidden pb-[0.14em]">
+              <motion.span
+                className="inline-flex flex-wrap items-baseline gap-x-2"
+                initial={reduceMotion ? false : { y: '108%', opacity: 0 }}
+                animate={{ y: '0%', opacity: 1 }}
+                transition={lineTransition(0.28)}
+              >
+                <span className="hero-accent-shimmer font-semibold">
+                  &amp; AI/ML Engineer | DevOps.
+                </span>
+                <motion.span
+                  aria-hidden="true"
+                  className="inline-block h-[0.16em] w-[0.16em] rounded-full bg-[#FF8A00] align-baseline"
+                  style={{ boxShadow: '0 0 10px rgba(255, 138, 0, 0.7)' }}
+                  animate={reduceMotion ? undefined : { opacity: [0.35, 1, 0.35], scale: [0.85, 1.15, 0.85] }}
+                  transition={reduceMotion ? undefined : { duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+                />
+              </motion.span>
+              <motion.span
+                aria-hidden="true"
+                className="absolute bottom-0 left-0 h-[1.5px] w-full max-w-[340px] origin-left rounded-full"
+                style={{
+                  background: 'linear-gradient(90deg, rgba(255,138,0,0.85) 0%, rgba(255,184,77,0.35) 65%, transparent 100%)',
+                }}
+                initial={reduceMotion ? false : { scaleX: 0, opacity: 0 }}
+                animate={{ scaleX: 1, opacity: 1 }}
+                transition={reduceMotion ? { duration: 0.01 } : { duration: 0.9, delay: 0.48, ease: [0.22, 1, 0.36, 1] }}
+              />
             </span>
           </EditorialHeadline>
         </div>
@@ -255,12 +305,12 @@ export function HeroSection() {
             Thilina Kumarasiri
           </span>
           <span className="font-micro ml-3" style={{ fontSize: '10px', color: '#6E6D6B', letterSpacing: '0.14em' }}>
-            AI · ML · CI\CD · PYTHON · GOOGLE CLOUDE · DOCKER
+            AI · ML · CI\CD · PYTHON · GOOGLE CLOUDE · DOCKER · PostgreSQL · Git
           </span>
         </div>
 
         <div className="mb-6 flex flex-wrap gap-2" aria-label="Primary skills">
-          {['AI', 'ML', 'CI/CD', 'Python', 'Google Cloud', 'Docker'].map((skill) => (
+          {['AI', 'ML', 'CI/CD', 'Python', 'Google Cloud', 'Docker', 'PostgreSQL', 'Git'].map((skill) => (
             <span key={skill} className="hero-badge font-micro">{skill}</span>
           ))}
         </div>
