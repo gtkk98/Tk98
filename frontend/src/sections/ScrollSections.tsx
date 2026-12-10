@@ -272,7 +272,7 @@ export function HeroSection() {
                 transition={lineTransition(0.28)}
               >
                 <span className="hero-accent-shimmer font-semibold">
-                  &amp; AI/ML Engineer | DevOps.
+                  &amp; AI/ML Engineer.
                 </span>
                 <motion.span
                   aria-hidden="true"
