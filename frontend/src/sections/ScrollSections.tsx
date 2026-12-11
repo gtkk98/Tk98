@@ -272,7 +272,7 @@ export function HeroSection() {
                 transition={lineTransition(0.28)}
               >
                 <span className="hero-accent-shimmer font-semibold">
-                  &amp; AI/ML Engineer | DevOps.
+                  &amp; AI/ML Engineer.
                 </span>
                 <motion.span
                   aria-hidden="true"
@@ -327,7 +327,7 @@ export function HeroSection() {
           <a href="#stage-5" className="hero-cta-primary">
             View Featured Work <span aria-hidden="true">→</span>
           </a>
-          <a href={`${import.meta.env.BASE_URL}Thilina_Kumarasiri_Resume.pdf`} className="hero-cta-secondary" download>
+          <a href={`${import.meta.env.BASE_URL}Thilina_Kumarasiri_CV.pdf`} className="hero-cta-secondary" download>
             Download Résumé <span aria-hidden="true">↓</span>
           </a>
         </div>
