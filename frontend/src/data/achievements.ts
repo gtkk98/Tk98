@@ -20,7 +20,7 @@ export const achievements: Achievement[] = [
     credentialUrl: 'https://www.freecodecamp.org/tk_98'
   },
   {
-    title: 'CI/CD Pipelines',
+    title: 'Git Fundamentals',
     provider: 'DevOpsPath',
     completed: '2026',
     credentialUrl: 'https://devopspath.io/profile'
